@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cherry — The Cherry Journal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cherry-red': '#7D111B',
+        'warm-beige': '#D5C4B2',
+        'beige-soft': '#F2E0CD',
+        'beige-ink': '#231A0F',
+        'cherry-blush': '#FFDAD8',
+        'light-primary': '#7D111B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#59000C',
+        'light-on-primary-container': '#FFDAD8',
+        'light-secondary': '#D5C4B2',
+        'light-on-secondary': '#231A0F',
+        'light-secondary-container': '#D5C4B2',
+        'light-on-secondary-container': '#231A0F',
+        'light-tertiary': '#002C3E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF6EE',
+        'light-on-background': '#1C1C17',
+        'light-surface': '#FAF6EE',
+        'light-surface-dim': '#DDDAD2',
+        'light-surface-bright': '#FEFCF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F0E8',
+        'light-surface-container': '#ECE8E0',
+        'light-surface-container-high': '#E6E2DA',
+        'light-on-surface': '#1C1C17',
+        'light-surface-variant': '#FCDBD9',
+        'light-on-surface-variant': '#584140',
+        'light-outline': '#8B716F',
+        'light-outline-variant': '#DFBFBD',
+        'dark-primary': '#FFB3B0',
+        'dark-on-primary': '#68000F',
+        'dark-primary-container': '#7D111B',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#D5C4B2',
+        'dark-on-secondary': '#231A0F',
+        'dark-secondary-container': '#504537',
+        'dark-on-secondary-container': '#F2E0CD',
+        'dark-tertiary': '#9BCDEB',
+        'dark-on-tertiary': '#003549',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#14130F',
+        'dark-on-background': '#E6E2DA',
+        'dark-surface': '#14130F',
+        'dark-surface-dim': '#14130F',
+        'dark-surface-bright': '#3A3934',
+        'dark-surface-container-lowest': '#0F0E0A',
+        'dark-surface-container-low': '#1C1C17',
+        'dark-surface-container': '#20201B',
+        'dark-surface-container-high': '#2B2A25',
+        'dark-on-surface': '#E6E2DA',
+        'dark-surface-variant': '#584140',
+        'dark-on-surface-variant': '#DFBFBD',
+        'dark-outline': '#A68A88',
+        'dark-outline-variant': '#584140',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-mobile': '40px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-warm-beige selection:text-light-on-secondary">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../home-desktop/CherryHomeDesktop.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm shrink-0">
+          <span class="font-display italic font-semibold text-headline-md text-cherry-red tracking-tight">cherry</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-beige-ink border-l border-light-outline-variant pl-gutter-sm">Skin + Color</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home-desktop/CherryHomeDesktop.html" class="font-label text-label-lg text-beige-ink hover:text-cherry-red transition-colors duration-state-change">Home</a>
+          <a href="../products-v2-banded-rows/CherryProductsBandedRows.html" class="font-label text-label-lg text-beige-ink hover:text-cherry-red transition-colors duration-state-change">Products</a>
+          <a href="../home-desktop/CherryHomeDesktop.html#shades" class="font-label text-label-lg text-beige-ink hover:text-cherry-red transition-colors duration-state-change">Shades</a>
+          <a href="../home-desktop/CherryHomeDesktop.html#packaging" class="font-label text-label-lg text-beige-ink hover:text-cherry-red transition-colors duration-state-change">Packaging</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="bag-button" aria-label="Product inquiries" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-warm-beige text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat_bubble_outline</span>
+            <span data-design-text-token="label-lg" id="query-count" class="tabular-nums">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Simple Editorial Header Band -->
+      <section class="bg-warm-beige py-gutter-xl border-b border-light-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-cherry-red">The Cherry Journal</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-beige-ink text-balance">Notes on skin, pigment &amp; scent.</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-beige-ink max-w-prose text-pretty">
+              Four short reads on skincare truths, honest makeup trade-offs, cherry perfume obsessions, and refillable beauty rituals.
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div role="tablist" aria-label="Blog topics" class="inline-flex flex-wrap items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container-lowest w-fit">
+            <button role="tab" data-topic="all" aria-selected="true" class="blog-tab px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">All (4)</button>
+            <button role="tab" data-topic="skincare" aria-selected="false" class="blog-tab px-gutter-md py-2 rounded-full text-beige-ink hover:text-cherry-red font-label text-label-lg transition-colors duration-state-change">Skincare Truths</button>
+            <button role="tab" data-topic="makeup" aria-selected="false" class="blog-tab px-gutter-md py-2 rounded-full text-beige-ink hover:text-cherry-red font-label text-label-lg transition-colors duration-state-change">Makeup Pros &amp; Cons</button>
+            <button role="tab" data-topic="perfume" aria-selected="false" class="blog-tab px-gutter-md py-2 rounded-full text-beige-ink hover:text-cherry-red font-label text-label-lg transition-colors duration-state-change">Perfume Obsessions</button>
+            <button role="tab" data-topic="rituals" aria-selected="false" class="blog-tab px-gutter-md py-2 rounded-full text-beige-ink hover:text-cherry-red font-label text-label-lg transition-colors duration-state-change">Refill Rituals</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Article Editorial Grid -->
+      <section aria-label="Blog articles" class="max-w-[1200px] mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+
+          <!-- Blog 1: Skincare Truths & Facts -->
+          <article data-topic="skincare" class="blog-card h-full rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBH3s0DPyAGrtdkYryISCuUY87ShtWAPwRxO7tgb5tvyW-xlD-h-ho5TN5sm54fNFvOctnW8fEP8VraXSLBgTDqLUIVUOjCdfXyb0ymu4N04uguu4Oyb7Jqaq6PONo76Hvrgeu1le9Y8bRugyqd_74JVzZliSSu9trqHgE4MpkO79PQftBE13KAvpDDNBwdqc5x-hphtHMTsLa_sWqdLfaEE3_wM_I67CnCDy7DhBjgNtLwHruRenT0Pe1NuPA0xAN1Mg" alt="Fresh Bing cherries beside botanical serum droplets" class="w-full h-72 object-cover">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-cherry-red">Skincare Truths &amp; Facts</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4 min read</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-beige-ink text-balance">Skincare truths: what your skin barrier actually needs</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                More acids rarely mean better glow. Here is why cold-pressed cherry seed oil, steady hydration, and gentle cleansing outperform ten-step routines.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-beige-ink">By Dr. Meera Nair</span>
+              <button type="button" data-article="skincare" class="read-article-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read article</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blog 2: Makeup Pros & Cons -->
+          <article data-topic="makeup" class="blog-card h-full rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-HvA9Roy0ahe2fVI6R1TLVTu_zzAhq68hxHvv6uqAYyTHbtJWSPU_gu3lrNQU9bnC5it5FE2QtWufFHmvabDeWeamqYuy7s3F8bgGI_L_OR2EWdouuwlsq9ieq5rnlATsxs8pPzoVRP_ulSW44K13xUSKSPczUlQCxS-FsgkbHb1m8m7CIk6iO1Ju6msLIykuV_dpFz_L9XbPsooYzZIENz-gOSJZHoIRjoqO7-8314n7cp8OiFKtafSw" alt="Cherry Lip and Cheek Tint bottle" class="w-full h-72 object-cover">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-cherry-red">Makeup Pros &amp; Cons</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">5 min read</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-beige-ink text-balance">Dewy tints vs. matte bases: honest pros and cons</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Sheer tints move with your skin while matte foundations lock in coverage. We break down wear time, midday touch-ups, and texture trade-offs.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-beige-ink">By Rhea Kapoor</span>
+              <button type="button" data-article="makeup" class="read-article-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read article</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blog 3: Perfumes & Obsessions -->
+          <article data-topic="perfume" class="blog-card h-full rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKct4x460SH7YhUsfhbDf02slN-yiqkxA1Nl9340bZzQn08Q3R1cpLqKdAbRMuvvlxMbGQOgjpsCAbew5cBdyWehw9wci8DJMV3KNtQnttFE_p9i64E4VCmbNuKZo_FRcixPrVd0IL73te1GyMp_sct4tyyPa14yIaPfjazmZYfEpiYmeUC5T5WfKHL3CimC4lS2bgCLbEZCcRnc8NME0rRRn-19bT3Ey1TIEek4sHqgWod7DQ605HPBU" alt="Cherry Eau de Parfum red glass flacon" class="w-full h-72 object-cover">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-cherry-red">Perfumes &amp; Obsessions</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">4 min read</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-beige-ink text-balance">Why cherry notes became perfume’s biggest obsession</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Forget syrupy candy sprays. Modern perfumery pairs tart Morello cherry with smoked almond, pink pepper, and warm sandalwood.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-beige-ink">By Kabir Sen</span>
+              <button type="button" data-article="perfume" class="read-article-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read article</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Blog 4: Refill Rituals & Clean Craft -->
+          <article data-topic="rituals" class="blog-card h-full rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="rounded-lg overflow-hidden bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC114-bal_abmM6XPX3eQyPeubxv6NOlgMvddzBosQAwbh4K0BEtZQ4YME3EcTthPXFWY4PiSRPSI_8r-EP2wusXyZw1ibu51OrFKr5-Yrli9gS7_c576y_klNS4EYsGFQ-OT6N84xTFALjYu_fOT2rAMlv1jyhCLCzM0temHZCXtt6wDwPCMoYOp3E7y52FgAOrqEHH5muMpQX9-D-id81mn_NfYL44MRs12Cn4L2mSAASKMGdBDH8phD2d1Yw" alt="Refillable Cherry glass and brushed gold packaging" class="w-full h-72 object-cover">
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-cherry-red">Refill Rituals</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">3 min read</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-display text-headline-md text-beige-ink text-balance">How weighted glass &amp; refill pods simplify your shelf</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Keeping five multi-use staples in refillable glass cuts clutter, preserves active botanicals, and removes single-use plastic from your routine.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-beige-ink">By Ananya Rao</span>
+              <button type="button" data-article="rituals" class="read-article-btn inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Read article</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer (Shell Parity) -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-lg">
+      <div class="max-w-[1200px] mx-auto px-page-margin flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-display italic font-semibold text-headline-md text-cherry-red">cherry</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-beige-ink border-l border-light-outline-variant pl-gutter-sm">Skin + Color</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Article Reader Modal -->
+  <div id="article-modal" hidden role="dialog" aria-modal="true" aria-labelledby="article-modal-title" class="fixed inset-0 z-50 bg-beige-ink/50 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md border border-warm-beige max-h-[870px] overflow-y-auto" data-stitch-vh="max-h-[870px]===max-h-[85vh]">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="article-modal-tag" class="font-label text-label-sm uppercase tracking-widest text-cherry-red">Topic</span>
+          <h2 id="article-modal-title" class="font-display text-headline-md text-beige-ink">Article Title</h2>
+        </div>
+        <button type="button" id="close-article-modal" aria-label="Close article" class="p-2 rounded-full bg-light-surface-container-low text-beige-ink hover:bg-warm-beige shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="article-modal-body" class="flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface-variant text-pretty"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const articles = {
+        skincare: {
+          tag: 'Skincare Truths & Facts',
+          title: 'Skincare truths: what your skin barrier actually needs',
+          paragraphs: [
+            'Fact: tingling does not mean a product is working. Over-exfoliating with high-percentage acids strips lipids faster than your barrier can rebuild them, leading to tightness and redness.',
+            'Truth: cold-pressed cherry seed oil is naturally rich in oleic and linoleic fatty acids plus vitamin A. Layered under sunscreen or mixed into a sheer tint, it cushions dry patches without clogging pores.',
+            'Keep your morning routine to three calm steps: a non-foaming cleanse, a hydrating botanical serum, and mineral protection.'
+          ]
+        },
+        makeup: {
+          tag: 'Makeup Pros & Cons',
+          title: 'Dewy tints vs. matte bases: honest pros and cons',
+          paragraphs: [
+            'Dewy cheek tints and BB creams excel at skin-like movement: they blend in ten seconds with warm fingertips and never settle into fine lines. The trade-off is lighter pigment longevity in humid weather.',
+            'Matte foundations offer all-day opacity and shine control for long events, but can emphasize dry flakes if applied over bare skin without a hydrating primer.',
+            'Our favorite balance: prep with Cherry Skin Dew Serum, spot-conceal only where needed, and tap Lip & Cheek Tint onto apples of the cheeks.'
+          ]
+        },
+        perfume: {
+          tag: 'Perfumes & Obsessions',
+          title: 'Why cherry notes became perfume’s biggest obsession',
+          paragraphs: [
+            'Early fruit fragrances smelled flat because synthetic esters leaned overly sweet. Today’s perfumers balance tart Morello cherry skin with bitter almond, roasted tonka, and dry cedarwood.',
+            'Because cherry sits right between bright berry and warm amber, it transitions effortlessly from crisp morning coffee to late-evening dinners.',
+            'For longer projection on warm skin, mist Eau de Parfum over unscented body balm on pulse points rather than rubbing wrists together.'
+          ]
+        },
+        rituals: {
+          tag: 'Refill Rituals',
+          title: 'How weighted glass & refill pods simplify your shelf',
+          paragraphs: [
+            'Most beauty waste comes from mixed-material compacts that cannot be recycled. Heavy cherry-red glass and brushed champagne-gold caps are built to stay on your vanity for years.',
+            'When a balm or serum runs out, you swap only the mono-material inner pod—keeping your favorite shade close while cutting packaging weight by over 70%.'
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll('.blog-tab');
+      const cards = document.querySelectorAll('.blog-card');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('text-beige-ink');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('text-beige-ink');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          const topic = tab.getAttribute('data-topic');
+          cards.forEach(function (card) {
+            if (topic === 'all' || card.getAttribute('data-topic') === topic) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const modal = document.getElementById('article-modal');
+      const modalTag = document.getElementById('article-modal-tag');
+      const modalTitle = document.getElementById('article-modal-title');
+      const modalBody = document.getElementById('article-modal-body');
+      const closeBtn = document.getElementById('close-article-modal');
+
+      document.querySelectorAll('.read-article-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-article');
+          const data = articles[key];
+          if (!data) return;
+          modalTag.textContent = data.tag;
+          modalTitle.textContent = data.title;
+          modalBody.innerHTML = data.paragraphs.map(function (p) {
+            return '<p>' + p + '</p>';
+          }).join('');
+          modal.removeAttribute('hidden');
+        });
+      });
+
+      closeBtn.addEventListener('click', function () {
+        modal.setAttribute('hidden', '');
+      });
+    })();
+  </script>
+
+
+</body></html>

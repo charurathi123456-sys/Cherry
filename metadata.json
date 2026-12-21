@@ -1,0 +1,6 @@
+{
+  "name": "Cherry — Skincare-Infused Makeup",
+  "description": "Minimalist skincare-infused lip, cheek, and skin dew collection with refillable compacts and interactive shade selection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
