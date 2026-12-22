@@ -50,14 +50,20 @@ function toIsoDate(displayDate) {
   return parsed.toISOString().slice(0, 10);
 }
 
+const logoUrl = toAbsolute(ASSETS.lipGlaze);
 const organizationNode = {
   '@type': 'Organization',
   '@id': `${ORIGIN}/#organization`,
   name: 'Cherry',
+  legalName: 'Cherry Beauty',
   alternateName: 'Cherry Beauty',
+  slogan: 'Skin first, cherry second.',
   url: `${ORIGIN}/`,
   foundingDate: '2024',
-  areaServed: 'IN',
+  areaServed: {
+    '@type': 'Country',
+    name: 'India',
+  },
   knowsAbout: [
     'Skincare',
     'Makeup',
@@ -73,17 +79,37 @@ const organizationNode = {
     'Skincare-infused makeup, botanical serums, and fine cherry fragrance crafted in refillable vessels.',
   logo: {
     '@type': 'ImageObject',
-    url: toAbsolute(ASSETS.lipGlaze),
+    '@id': `${ORIGIN}/#logo`,
+    url: logoUrl,
+    contentUrl: logoUrl,
+    width: 1200,
+    height: 896,
+    caption: 'Cherry',
   },
-  image: toAbsolute(ASSETS.lipGlaze),
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+91 22 4890 1120',
-    email: 'hello@cherrybeauty.in',
-    contactType: 'customer service',
-    areaServed: 'IN',
-    availableLanguage: 'English',
-  },
+  image: logoUrl,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: '+91 22 4890 1120',
+      email: 'hello@cherrybeauty.in',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+        ],
+        opens: '10:00',
+        closes: '19:00',
+      },
+    },
+  ],
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14, Kala Ghoda Lane, Fort',
@@ -342,7 +368,7 @@ function buildHead({
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet" />
-    <script type="application/ld+json">${JSON.stringify({
+    <script id="cherry-page-schema" type="application/ld+json">${JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': graph,
     })}</script>`;

@@ -38,7 +38,17 @@ function upsertCanonical(url: string): void {
 }
 
 function setJsonLd(graph: Record<string, unknown>[]): void {
+  const existing = Array.from(
+    document.head.querySelectorAll('script[type="application/ld+json"]')
+  ) as HTMLScriptElement[];
   let script = document.getElementById(SCHEMA_SCRIPT_ID) as HTMLScriptElement | null;
+  if (!script && existing.length > 0) {
+    script = existing[0];
+    script.id = SCHEMA_SCRIPT_ID;
+  }
+  for (const el of existing) {
+    if (el !== script) el.remove();
+  }
   if (!script) {
     script = document.createElement('script');
     script.id = SCHEMA_SCRIPT_ID;
@@ -156,14 +166,20 @@ export function applyRouteSeo(
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const origin = window.location.origin;
+  const logoUrl = toAbsoluteUrl(origin, ASSETS.lipGlaze);
   const organizationNode: Record<string, unknown> = {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: 'Cherry',
+    legalName: 'Cherry Beauty',
     alternateName: 'Cherry Beauty',
+    slogan: 'Skin first, cherry second.',
     url: `${origin}/`,
     foundingDate: '2024',
-    areaServed: 'IN',
+    areaServed: {
+      '@type': 'Country',
+      name: 'India',
+    },
     knowsAbout: [
       'Skincare',
       'Makeup',
@@ -175,21 +191,41 @@ export function applyRouteSeo(
     ],
     logo: {
       '@type': 'ImageObject',
-      url: toAbsoluteUrl(origin, ASSETS.lipGlaze),
+      '@id': `${origin}/#logo`,
+      url: logoUrl,
+      contentUrl: logoUrl,
+      width: 1200,
+      height: 896,
+      caption: 'Cherry',
     },
-    image: toAbsoluteUrl(origin, ASSETS.lipGlaze),
+    image: logoUrl,
     description:
       'Skincare-infused makeup, botanical serums, and fine cherry fragrance crafted in refillable vessels.',
     email: 'hello@cherrybeauty.in',
     telephone: '+91 22 4890 1120',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+91 22 4890 1120',
-      email: 'hello@cherrybeauty.in',
-      contactType: 'customer service',
-      areaServed: 'IN',
-      availableLanguage: 'English',
-    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: '+91 22 4890 1120',
+        email: 'hello@cherrybeauty.in',
+        contactType: 'customer service',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Hindi'],
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+          ],
+          opens: '10:00',
+          closes: '19:00',
+        },
+      },
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: '14, Kala Ghoda Lane, Fort',
