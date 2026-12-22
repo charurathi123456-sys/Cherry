@@ -67,20 +67,20 @@ export interface SubmittedQuery {
 }
 
 export const ASSETS = {
-  lipGlaze: '/src/assets/images/product_lip_glaze_branded_1797882072458.jpg',
-  packagingDuo: '/src/assets/images/packaging_story_duo_branded_1797882073539.jpg',
-  skinDew: '/src/assets/images/product_skin_dew_branded_1797882075020.jpg',
-  cheekBalm: '/src/assets/images/product_cheek_balm_branded_1797882073096.jpg',
-  concealer: '/src/assets/images/product_concealer_branded_1797882318418.jpg',
-  bbCream: '/src/assets/images/product_bb_cream_branded_1797882318596.jpg',
-  foundation: '/src/assets/images/product_foundation_branded_1797882320822.jpg',
-  vitcSerum: '/src/assets/images/product_vitc_serum_branded_1797882317950.jpg',
-  nightCream: '/src/assets/images/product_night_cream_branded_1797882320807.jpg',
-  perfume: '/src/assets/images/product_perfume_branded_1797882319912.jpg',
-  editorialLipTint: '/src/assets/images/editorial_lip_tint_1797881719797.jpg',
-  aboutAtelierHero: '/src/assets/images/about_atelier_hero_1797882803874.jpg',
-  aboutCherriesFormulation: '/src/assets/images/about_cherries_formulation_1797882804695.jpg',
-  campaignVideo: '/assets/aistudio/Woman_applying_lip_tint_fed96908_9e15729c.mp4',
+  lipGlaze: '/images/lip-glaze.jpg',
+  packagingDuo: '/images/holiday-duo.jpg',
+  skinDew: '/images/skin-dew.jpg',
+  cheekBalm: '/images/cheek-balm.jpg',
+  concealer: '/images/concealer.jpg',
+  bbCream: '/images/bb-cream.jpg',
+  foundation: '/images/foundation.jpg',
+  vitcSerum: '/images/vitamin-c-serum.jpg',
+  nightCream: '/images/night-cream.jpg',
+  perfume: '/images/perfume.jpg',
+  editorialLipTint: '/images/lip-tint-editorial.jpg',
+  aboutAtelierHero: '/images/about-atelier.jpg',
+  aboutCherriesFormulation: '/images/about-cherries.jpg',
+  campaignVideo: '/videos/lip-tint-campaign.mp4',
 } as const;
 
 export const SHADES: Record<string, Shade> = {
