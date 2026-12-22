@@ -18,11 +18,13 @@ import { BlogArticle } from './data/blog';
 import {
   PAGE_TITLES,
   getArticlePath,
+  getCanonicalPath,
   getPagePath,
   getProductPath,
   getRouteTitle,
   parseRoute,
   pushRoute,
+  replaceRoute,
 } from './utils/router';
 import { applyRouteSeo } from './utils/seo';
 import { Header } from './components/Header';
@@ -102,6 +104,12 @@ export default function App() {
   }, [submittedQueries]);
 
   useEffect(() => {
+    const canonicalPath = getCanonicalPath({
+      page: activePage,
+      productId: detailProduct?.id || null,
+      articleId: activeArticleId,
+    });
+    replaceRoute(canonicalPath);
     applyRouteSeo(activePage, detailProduct, activeArticleId);
   }, [activePage, detailProduct, activeArticleId]);
 
@@ -114,6 +122,7 @@ export default function App() {
         parsed.productId ? PRODUCTS.find((p) => p.id === parsed.productId) || null : null
       );
       document.title = getRouteTitle(parsed);
+      replaceRoute(getCanonicalPath(parsed));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);

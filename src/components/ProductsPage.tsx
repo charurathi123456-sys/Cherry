@@ -1,3 +1,4 @@
+import { MouseEvent } from 'react';
 import { ArrowDown, ShoppingBag } from 'lucide-react';
 import {
   MAKEUP_PRODUCTS,
@@ -8,6 +9,7 @@ import {
   formatINR,
   getEffectivePrice,
 } from '../data/catalog';
+import { getProductPath } from '../utils/router';
 import { SmartImage } from './SmartImage';
 
 interface ProductsPageProps {
@@ -32,6 +34,14 @@ export function ProductsPage({
     }
   };
 
+  const handleProductClick = (e: MouseEvent<HTMLAnchorElement>, product: Product) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onOpenProduct(product);
+  };
+
   const renderProductCard = (product: Product) => {
     const selectedShadeId =
       selectedProductShades[product.id] || product.defaultShadeId;
@@ -45,9 +55,9 @@ export function ProductsPage({
         className="group h-full rounded-[20px] bg-white p-4 flex flex-col justify-between gap-4 transition-transform duration-150 ease-out hover:-translate-y-0.5 animate-fade-slide-up"
       >
         <div className="flex flex-col gap-4">
-          <button
-            type="button"
-            onClick={() => onOpenProduct(product)}
+          <a
+            href={getProductPath(product.id)}
+            onClick={(e) => handleProductClick(e, product)}
             aria-label={`View details for ${product.name}`}
             className="block w-full rounded-[16px] overflow-hidden bg-[#F4F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B]"
           >
@@ -57,20 +67,20 @@ export function ProductsPage({
               fallbackLabel={product.name}
               className="w-full h-72 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
             />
-          </button>
+          </a>
 
           <div className="flex flex-col gap-1 px-1">
             <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.1em] font-semibold text-[#7D111B]">
               {product.bandKicker}
             </span>
             <header className="flex items-baseline justify-between gap-2">
-              <button
-                type="button"
-                onClick={() => onOpenProduct(product)}
+              <a
+                href={getProductPath(product.id)}
+                onClick={(e) => handleProductClick(e, product)}
                 className="text-left font-title text-[20px] leading-[28px] tracking-[-0.1px] font-semibold text-[#231A0F] hover:text-[#7D111B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B] rounded-sm"
               >
                 {product.name}
-              </button>
+              </a>
               <div className="flex flex-col items-end shrink-0 tabular-nums">
                 <span className="font-title text-[16px] leading-[24px] font-semibold text-[#7D111B]">
                   {formatINR(hasSale ? effectivePrice : product.price)}
@@ -254,9 +264,9 @@ export function ProductsPage({
           </div>
 
           <article className="rounded-[28px] bg-white p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <button
-              type="button"
-              onClick={() => onOpenProduct(perfume)}
+            <a
+              href={getProductPath(perfume.id)}
+              onClick={(e) => handleProductClick(e, perfume)}
               aria-label={`View details for ${perfume.name}`}
               className="md:col-span-5 rounded-[20px] overflow-hidden bg-[#F4F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B]"
             >
@@ -266,20 +276,20 @@ export function ProductsPage({
                 fallbackLabel={perfume.name}
                 className="w-full h-80 md:h-[360px] object-cover transition-transform duration-300 ease-out hover:scale-[1.03]"
               />
-            </button>
+            </a>
 
             <div className="md:col-span-7 flex flex-col items-start gap-4">
               <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
                 {perfume.bandKicker}
               </span>
 
-              <button
-                type="button"
-                onClick={() => onOpenProduct(perfume)}
+              <a
+                href={getProductPath(perfume.id)}
+                onClick={(e) => handleProductClick(e, perfume)}
                 className="text-left font-display font-medium text-[34px] md:text-[44px] leading-[1.12] tracking-[-0.5px] text-[#231A0F] hover:text-[#7D111B] transition-colors"
               >
                 {perfume.name}
-              </button>
+              </a>
 
               <p className="text-[15px] leading-[23px] text-[#584140] max-w-[52ch]">
                 {perfume.description}

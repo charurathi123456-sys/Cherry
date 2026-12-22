@@ -166,7 +166,7 @@ export function applyRouteSeo(
       buildProductSchema(origin, detailProduct),
       buildBreadcrumb(origin, [
         { name: 'Home', path: '/' },
-        { name: 'Products', path: '/products' },
+        { name: 'Products', path: '/shop' },
         { name: detailProduct.name, path: getProductPath(detailProduct.id) },
       ]),
     ]);
@@ -274,7 +274,7 @@ export function applyRouteSeo(
       },
       buildBreadcrumb(origin, [
         { name: 'Home', path: '/' },
-        { name: 'Products', path: '/products' },
+        { name: 'Products', path: '/shop' },
       ]),
     ]);
     return;
@@ -333,7 +333,7 @@ export function applyRouteSeo(
       },
       buildBreadcrumb(origin, [
         { name: 'Home', path: '/' },
-        { name: 'Christmas Sale', path: '/christmas-sale' },
+        { name: 'Christmas Sale', path: '/sale' },
       ]),
     ]);
     return;

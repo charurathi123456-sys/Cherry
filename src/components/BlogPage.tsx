@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { BLOG_ARTICLES, BLOG_TABS, BlogArticle, BlogTopic } from '../data/blog';
+import { getArticlePath } from '../utils/router';
 import { SmartImage } from './SmartImage';
 
 interface BlogPageProps {
@@ -35,6 +36,17 @@ export function BlogPage({
     activeTopic === 'all'
       ? BLOG_ARTICLES
       : BLOG_ARTICLES.filter((article) => article.id === activeTopic);
+
+  const handleArticleClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    articleId: BlogArticle['id']
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onSelectArticle(articleId);
+  };
 
   return (
     <main className="flex-1">
@@ -94,9 +106,9 @@ export function BlogPage({
               className="group h-full rounded-[28px] bg-white p-6 flex flex-col justify-between gap-5 transition-transform duration-150 ease-out hover:-translate-y-0.5 animate-fade-slide-up"
             >
               <div className="flex flex-col gap-4">
-                <button
-                  type="button"
-                  onClick={() => onSelectArticle(article.id)}
+                <a
+                  href={getArticlePath(article.id)}
+                  onClick={(e) => handleArticleClick(e, article.id)}
                   aria-label={`Read article: ${article.title}`}
                   className="block w-full rounded-[20px] overflow-hidden bg-[#F4F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B]"
                 >
@@ -106,7 +118,7 @@ export function BlogPage({
                     fallbackLabel={article.topicLabel}
                     className="w-full h-72 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
-                </button>
+                </a>
 
                 <div className="flex items-center justify-between gap-2 text-[12px] leading-[16px]">
                   <span className="font-label uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
@@ -117,13 +129,13 @@ export function BlogPage({
                   </span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectArticle(article.id)}
+                <a
+                  href={getArticlePath(article.id)}
+                  onClick={(e) => handleArticleClick(e, article.id)}
                   className="text-left font-display font-medium text-[26px] lg:text-[28px] leading-[34px] text-[#231A0F] hover:text-[#7D111B] transition-colors text-balance focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B] rounded-sm"
                 >
                   {article.title}
-                </button>
+                </a>
 
                 <p className="font-body text-[14px] leading-[22px] text-[#584140]">
                   {article.excerpt}
@@ -143,14 +155,14 @@ export function BlogPage({
                   <span className="text-[#584140]">{article.publishedDate}</span>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectArticle(article.id)}
+                <a
+                  href={getArticlePath(article.id)}
+                  onClick={(e) => handleArticleClick(e, article.id)}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#7D111B] text-white font-label text-[14px] leading-[20px] font-semibold hover:bg-[#59000C] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B] focus-visible:ring-offset-2"
                 >
                   <span>Read article</span>
                   <ArrowRight className="w-[17px] h-[17px]" aria-hidden="true" />
-                </button>
+                </a>
               </footer>
             </article>
           ))}

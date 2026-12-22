@@ -3,8 +3,8 @@ import { BLOG_ARTICLES, BlogArticle } from '../data/blog';
 
 export const PAGE_PATHS: Record<AppPage, string> = {
   home: '/',
-  products: '/products',
-  holiday: '/christmas-sale',
+  products: '/shop',
+  holiday: '/sale',
   blog: '/blog',
   about: '/about',
   contact: '/contact',
@@ -19,19 +19,50 @@ export const PAGE_TITLES: Record<AppPage, string> = {
   contact: 'Contact Us — Cherry',
 };
 
-export const ARTICLE_SLUGS: Record<BlogArticle['id'], string> = {
-  skincare: 'skincare-routine',
-  makeup: 'makeup-skin-tone',
-  perfume: 'perfume-fragrance',
-  rituals: 'beauty-rituals',
+export const PRODUCT_SLUGS: Record<string, string> = {
+  'lip-glaze': 'lip-glaze',
+  'cheek-balm': 'cheek-balm',
+  'skin-silk-concealer': 'concealer',
+  'dewy-bb-cream': 'bb-cream',
+  'velvet-skin-foundation': 'foundation',
+  'skin-dew': 'skin-dew',
+  'vit-c-cherry-elixir': 'vitamin-c',
+  'barrier-glow-cream': 'night-cream',
+  'cherry-eau-de-parfum': 'perfume',
 };
 
-const SLUG_TO_ARTICLE_ID: Record<string, BlogArticle['id']> = Object.entries(
-  ARTICLE_SLUGS
-).reduce<Record<string, BlogArticle['id']>>((acc, [id, slug]) => {
-  acc[slug] = id as BlogArticle['id'];
+const SLUG_TO_PRODUCT_ID: Record<string, string> = Object.entries(
+  PRODUCT_SLUGS
+).reduce<Record<string, string>>((acc, [id, slug]) => {
+  acc[slug] = id;
+  acc[id] = id;
   return acc;
 }, {});
+
+export const ARTICLE_SLUGS: Record<BlogArticle['id'], string> = {
+  skincare: 'skincare',
+  makeup: 'makeup',
+  perfume: 'perfume',
+  rituals: 'rituals',
+};
+
+const LEGACY_ARTICLE_SLUGS: Record<string, BlogArticle['id']> = {
+  'skincare-routine': 'skincare',
+  'makeup-skin-tone': 'makeup',
+  'perfume-fragrance': 'perfume',
+  'beauty-rituals': 'rituals',
+};
+
+const SLUG_TO_ARTICLE_ID: Record<string, BlogArticle['id']> = {
+  ...Object.entries(ARTICLE_SLUGS).reduce<Record<string, BlogArticle['id']>>(
+    (acc, [id, slug]) => {
+      acc[slug] = id as BlogArticle['id'];
+      return acc;
+    },
+    {}
+  ),
+  ...LEGACY_ARTICLE_SLUGS,
+};
 
 export interface ParsedRoute {
   page: AppPage;
@@ -44,32 +75,40 @@ export function getPagePath(page: AppPage): string {
 }
 
 export function getProductPath(productId: string): string {
-  return `/products/${productId}`;
+  const slug = PRODUCT_SLUGS[productId] || productId;
+  return `/shop/${slug}`;
 }
 
 export function getArticlePath(articleId: BlogArticle['id']): string {
   return `/blog/${ARTICLE_SLUGS[articleId]}`;
 }
 
-export function parseRoute(rawPathname: string): ParsedRoute {
-  const cleaned = rawPathname.replace(/\/+$/, '') || '/';
+export function getCanonicalPath(parsed: ParsedRoute): string {
+  if (parsed.productId) return getProductPath(parsed.productId);
+  if (parsed.page === 'blog' && parsed.articleId) return getArticlePath(parsed.articleId);
+  return getPagePath(parsed.page);
+}
 
-  if (cleaned === '/') {
+export function parseRoute(rawPathname: string): ParsedRoute {
+  const cleaned = rawPathname.toLowerCase().replace(/\/+$/, '') || '/';
+
+  if (cleaned === '/' || cleaned === '/home') {
     return { page: 'home', productId: null, articleId: null };
   }
-  if (cleaned === '/products') {
+  if (cleaned === '/shop' || cleaned === '/products') {
     return { page: 'products', productId: null, articleId: null };
   }
-  if (cleaned.startsWith('/products/')) {
-    const slug = cleaned.slice('/products/'.length);
-    const match = PRODUCTS.find((p) => p.id === slug);
+  if (cleaned.startsWith('/shop/') || cleaned.startsWith('/products/')) {
+    const slug = cleaned.replace(/^\/(?:shop|products)\//, '');
+    const productId = SLUG_TO_PRODUCT_ID[slug] || null;
+    const match = productId ? PRODUCTS.find((p) => p.id === productId) : null;
     return {
       page: 'products',
       productId: match ? match.id : null,
       articleId: null,
     };
   }
-  if (cleaned === '/christmas-sale' || cleaned === '/holiday') {
+  if (cleaned === '/sale' || cleaned === '/christmas-sale' || cleaned === '/holiday') {
     return { page: 'holiday', productId: null, articleId: null };
   }
   if (cleaned === '/blog') {
@@ -97,6 +136,13 @@ export function pushRoute(path: string, title?: string): void {
   }
   if (title) {
     document.title = title;
+  }
+}
+
+export function replaceRoute(path: string): void {
+  if (typeof window === 'undefined') return;
+  if (window.location.pathname !== path || window.location.search || window.location.hash) {
+    window.history.replaceState({}, '', path);
   }
 }
 

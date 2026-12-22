@@ -1,3 +1,4 @@
+import { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import {
   CATEGORY_TABS,
@@ -8,6 +9,7 @@ import {
   SHADES,
   formatINR,
 } from '../data/catalog';
+import { getPagePath, getProductPath } from '../utils/router';
 import { SmartImage } from './SmartImage';
 
 interface RitualsGridProps {
@@ -34,6 +36,22 @@ export function RitualsGrid({
       ? HOME_PRODUCTS
       : HOME_PRODUCTS.filter((p) => p.category === activeFilter);
 
+  const handleProductClick = (e: MouseEvent<HTMLAnchorElement>, product: Product) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onOpenProduct(product);
+  };
+
+  const handleViewAllClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onViewAllProducts();
+  };
+
   return (
     <section
       id="rituals"
@@ -44,14 +62,14 @@ export function RitualsGrid({
           <h2 className="font-display font-medium text-[30px] md:text-[44px] leading-[1.14] tracking-[-0.5px] text-[#231A0F] text-balance">
             Skin first, cherry second.
           </h2>
-          <button
-            type="button"
-            onClick={onViewAllProducts}
+          <a
+            href={getPagePath('products')}
+            onClick={handleViewAllClick}
             className="inline-flex items-center gap-1.5 font-label text-[14px] font-semibold text-[#7D111B] hover:text-[#59000C] transition-colors whitespace-nowrap"
           >
             <span>View all {PRODUCTS.length} products</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </a>
         </div>
 
         <div
@@ -94,9 +112,9 @@ export function RitualsGrid({
               className="group h-full rounded-[20px] bg-white p-4 flex flex-col justify-between gap-4 transition-transform duration-150 ease-out hover:-translate-y-0.5 animate-fade-slide-up"
             >
               <div className="flex flex-col gap-4">
-                <button
-                  type="button"
-                  onClick={() => onOpenProduct(product)}
+                <a
+                  href={getProductPath(product.id)}
+                  onClick={(e) => handleProductClick(e, product)}
                   aria-label={`View details for ${product.name}`}
                   className="block w-full rounded-[16px] overflow-hidden bg-[#F4F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B]"
                 >
@@ -106,16 +124,16 @@ export function RitualsGrid({
                     fallbackLabel={product.name}
                     className="w-full h-72 object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   />
-                </button>
+                </a>
 
                 <header className="flex items-baseline justify-between gap-2 px-1">
-                  <button
-                    type="button"
-                    onClick={() => onOpenProduct(product)}
+                  <a
+                    href={getProductPath(product.id)}
+                    onClick={(e) => handleProductClick(e, product)}
                     className="text-left font-title text-[20px] leading-[28px] tracking-[-0.1px] font-semibold text-[#231A0F] hover:text-[#7D111B] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B] rounded-sm"
                   >
                     {product.name}
-                  </button>
+                  </a>
                   <span className="font-title text-[16px] leading-[24px] font-semibold text-[#7D111B] tabular-nums shrink-0">
                     {formatINR(product.price)}
                   </span>

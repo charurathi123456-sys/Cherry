@@ -8,13 +8,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products</loc>
+    <loc>https://cherrybeauty.in/shop</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/christmas-sale</loc>
+    <loc>https://cherrybeauty.in/sale</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -40,55 +40,55 @@
 
   <!-- Products -->
   <url>
-    <loc>https://cherrybeauty.in/products/lip-glaze</loc>
+    <loc>https://cherrybeauty.in/shop/lip-glaze</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/cheek-balm</loc>
+    <loc>https://cherrybeauty.in/shop/cheek-balm</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/skin-silk-concealer</loc>
+    <loc>https://cherrybeauty.in/shop/concealer</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/dewy-bb-cream</loc>
+    <loc>https://cherrybeauty.in/shop/bb-cream</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/velvet-skin-foundation</loc>
+    <loc>https://cherrybeauty.in/shop/foundation</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/skin-dew</loc>
+    <loc>https://cherrybeauty.in/shop/skin-dew</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/vit-c-cherry-elixir</loc>
+    <loc>https://cherrybeauty.in/shop/vitamin-c</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/barrier-glow-cream</loc>
+    <loc>https://cherrybeauty.in/shop/night-cream</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/products/cherry-eau-de-parfum</loc>
+    <loc>https://cherrybeauty.in/shop/perfume</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -96,25 +96,25 @@
 
   <!-- Blog Articles -->
   <url>
-    <loc>https://cherrybeauty.in/blog/skincare-routine</loc>
+    <loc>https://cherrybeauty.in/blog/skincare</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog/makeup-skin-tone</loc>
+    <loc>https://cherrybeauty.in/blog/makeup</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog/perfume-fragrance</loc>
+    <loc>https://cherrybeauty.in/blog/perfume</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog/beauty-rituals</loc>
+    <loc>https://cherrybeauty.in/blog/rituals</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

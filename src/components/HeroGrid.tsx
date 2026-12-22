@@ -1,5 +1,7 @@
+import { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ASSETS, CategoryFilter } from '../data/catalog';
+import { getPagePath } from '../utils/router';
 import { SmartImage } from './SmartImage';
 
 interface HeroGridProps {
@@ -14,6 +16,14 @@ export function HeroGrid({ onSelectCategory, onOpenHolidaySet }: HeroGridProps) 
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const handleHolidayClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onOpenHolidaySet();
   };
 
   return (
@@ -51,9 +61,9 @@ export function HeroGrid({ onSelectCategory, onOpenHolidaySet }: HeroGridProps) 
         </button>
 
         {/* Center Box: Christmas Sale */}
-        <button
-          type="button"
-          onClick={onOpenHolidaySet}
+        <a
+          href={getPagePath('holiday')}
+          onClick={handleHolidayClick}
           className="group rounded-[28px] bg-[#7D111B] p-6 min-h-[500px] lg:min-h-[520px] flex flex-col items-center justify-between text-center gap-4 transition-colors duration-150 hover:bg-[#59000C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5C4B2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF6EE]"
         >
           <span className="px-3 py-1 rounded-full bg-[#F2E0CD] text-[#231A0F] font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold whitespace-nowrap">
@@ -79,7 +89,7 @@ export function HeroGrid({ onSelectCategory, onOpenHolidaySet }: HeroGridProps) 
             <span>Shop holiday</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
           </span>
-        </button>
+        </a>
 
         {/* Right Box: Skincare Sale */}
         <button
