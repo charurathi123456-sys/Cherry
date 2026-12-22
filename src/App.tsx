@@ -24,6 +24,7 @@ import {
   parseRoute,
   pushRoute,
 } from './utils/router';
+import { applyRouteSeo } from './utils/seo';
 import { Header } from './components/Header';
 import { HeroGrid } from './components/HeroGrid';
 import { EditorialCampaign } from './components/EditorialCampaign';
@@ -101,8 +102,8 @@ export default function App() {
   }, [submittedQueries]);
 
   useEffect(() => {
-    document.title = getRouteTitle(initialRoute);
-  }, [initialRoute]);
+    applyRouteSeo(activePage, detailProduct, activeArticleId);
+  }, [activePage, detailProduct, activeArticleId]);
 
   useEffect(() => {
     const handlePopState = () => {
