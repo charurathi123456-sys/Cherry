@@ -19,6 +19,11 @@ import {
   getPagePath,
   getProductPath,
 } from '../src/utils/router.ts';
+import {
+  ARTICLE_META_DESCRIPTIONS,
+  PAGE_META_DESCRIPTIONS,
+  PRODUCT_META_DESCRIPTIONS,
+} from '../src/utils/seo-descriptions.ts';
 
 const ORIGIN = 'https://cherry-azure-kappa.vercel.app';
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
@@ -45,19 +50,23 @@ function toIsoDate(displayDate) {
   return parsed.toISOString().slice(0, 10);
 }
 
-function trimMetaDescription(text, max = 155) {
-  const clean = String(text).replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) return clean;
-  const sliced = clean.slice(0, max - 1);
-  const lastSpace = sliced.lastIndexOf(' ');
-  return `${(lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:.\-–—]+$/, '')}.`;
-}
-
 const organizationNode = {
   '@type': 'Organization',
   '@id': `${ORIGIN}/#organization`,
   name: 'Cherry',
+  alternateName: 'Cherry Beauty',
   url: `${ORIGIN}/`,
+  foundingDate: '2024',
+  areaServed: 'IN',
+  knowsAbout: [
+    'Skincare',
+    'Makeup',
+    'Beauty',
+    'Vitamin C',
+    'Hyaluronic Acid',
+    'Perfume',
+    'Refillable Packaging',
+  ],
   email: 'hello@cherrybeauty.in',
   telephone: '+91 22 4890 1120',
   description:
@@ -173,7 +182,7 @@ function buildArticleSchema(article) {
     '@type': 'BlogPosting',
     '@id': `${url}#article`,
     headline: article.title,
-    description: trimMetaDescription(article.excerpt),
+    description: ARTICLE_META_DESCRIPTIONS[article.id] || article.excerpt,
     image: toAbsolute(article.image),
     keywords: article.keywords.join(', '),
     datePublished: `${isoDate}T09:00:00+05:30`,
@@ -306,7 +315,7 @@ function buildHead({
 }) {
   const canonical = toAbsolute(routePath);
   const ogImage = toAbsolute(imagePath);
-  const safeDesc = trimMetaDescription(description);
+  const safeDesc = description;
   const extraArticleMeta = articleIsoDate
     ? `\n    <meta property="article:published_time" content="${articleIsoDate}" />\n    <meta property="article:modified_time" content="${articleIsoDate}" />`
     : '';
@@ -370,8 +379,7 @@ routes.push({
   path: '/',
   head: buildHead({
     title: PAGE_TITLES.home,
-    description:
-      'Shop Cherry skincare-infused lip tints, cheek balms, vitamin C serums, refillable compacts, and black cherry Eau de Parfum. Vegan and dermatologist-tested.',
+    description: PAGE_META_DESCRIPTIONS.home,
     routePath: '/',
     imagePath: ASSETS.lipGlaze,
     imageAlt: 'Cherry Lip & Cheek Glaze skincare-infused makeup on travertine stone',
@@ -412,8 +420,7 @@ routes.push({
   path: '/shop',
   head: buildHead({
     title: PAGE_TITLES.products,
-    description:
-      'Browse Cherry makeup, hydrating skincare serums, ceramide night cream, and Eau de Parfum crafted with cold-pressed cherry seed oil and refillable vessels.',
+    description: PAGE_META_DESCRIPTIONS.products,
     routePath: '/shop',
     imagePath: ASSETS.packagingDuo,
     imageAlt: 'Cherry makeup, skincare, and fragrance collection',
@@ -423,8 +430,7 @@ routes.push({
         '@type': 'CollectionPage',
         name: 'All Cherry Products',
         url: toAbsolute('/shop'),
-        description:
-          'Browse Cherry makeup, hydrating skincare serums, ceramide night cream, and Eau de Parfum crafted with cold-pressed cherry seed oil and refillable vessels.',
+        description: PAGE_META_DESCRIPTIONS.products,
         mainEntity: { '@id': `${toAbsolute('/shop')}#itemlist` },
       },
       {
@@ -477,7 +483,7 @@ for (const product of PRODUCTS) {
     path: routePath,
     head: buildHead({
       title: `${product.name} — Cherry`,
-      description: product.description,
+      description: PRODUCT_META_DESCRIPTIONS[product.id] || product.description,
       routePath,
       ogType: 'product',
       imagePath: product.image,
@@ -521,8 +527,7 @@ routes.push({
   path: '/sale',
   head: buildHead({
     title: PAGE_TITLES.holiday,
-    description:
-      'Save 25% on three Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in refillable gift sets.',
+    description: PAGE_META_DESCRIPTIONS.holiday,
     routePath: '/sale',
     imagePath: ASSETS.packagingDuo,
     imageAlt: 'Cherry Christmas Sale 25% off holiday gift sets',
@@ -591,8 +596,7 @@ routes.push({
   path: '/blog',
   head: buildHead({
     title: PAGE_TITLES.blog,
-    description:
-      'Read The Cherry Journal for simple answers on skincare routines, vitamin C, hyaluronic acid, makeup based on skin tone, brushes, perfume, and odour care.',
+    description: PAGE_META_DESCRIPTIONS.blog,
     routePath: '/blog',
     imagePath: ASSETS.aboutCherriesFormulation,
     imageAlt: 'Fresh Bing cherries beside Cherry botanical serum droplets',
@@ -641,7 +645,7 @@ for (const article of BLOG_ARTICLES) {
     path: routePath,
     head: buildHead({
       title: `${article.topicLabel} — Cherry Blog`,
-      description: article.excerpt,
+      description: ARTICLE_META_DESCRIPTIONS[article.id] || article.excerpt,
       routePath,
       ogType: 'article',
       imagePath: article.image,
@@ -689,8 +693,7 @@ routes.push({
   path: '/about',
   head: buildHead({
     title: PAGE_TITLES.about,
-    description:
-      'Discover why Cherry blends cold-pressed cherry seed oil and plant squalane into refillable vegan makeup and skincare crafted across Mumbai and Seoul.',
+    description: PAGE_META_DESCRIPTIONS.about,
     routePath: '/about',
     imagePath: ASSETS.aboutAtelierHero,
     imageAlt: 'Cherry beauty atelier table with fresh Bing cherries and serum bottles',
@@ -728,8 +731,7 @@ routes.push({
   path: '/contact',
   head: buildHead({
     title: PAGE_TITLES.contact,
-    description:
-      'Contact Cherry Mumbai Atelier at 14 Kala Ghoda Lane, Fort for shade matching, refill pods, order support, and holiday gifting. Replies in one business day.',
+    description: PAGE_META_DESCRIPTIONS.contact,
     routePath: '/contact',
     imagePath: ASSETS.packagingDuo,
     imageAlt: 'Cherry refillable beauty vessels at Mumbai atelier',

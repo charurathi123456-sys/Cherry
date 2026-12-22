@@ -9,6 +9,11 @@ import {
 import { BLOG_ARTICLES, BlogArticle } from '../data/blog';
 import { BLOG_FAQS, CONTACT_FAQS, FaqItem, HOME_FAQS } from '../data/faqs';
 import { PAGE_TITLES, getArticlePath, getPagePath, getProductPath } from './router';
+import {
+  ARTICLE_META_DESCRIPTIONS,
+  PAGE_META_DESCRIPTIONS,
+  PRODUCT_META_DESCRIPTIONS,
+} from './seo-descriptions';
 
 const SCHEMA_SCRIPT_ID = 'cherry-page-schema';
 
@@ -55,14 +60,6 @@ function parsePublishedIso(displayDate: string): string {
   const parsed = new Date(displayDate);
   if (Number.isNaN(parsed.getTime())) return '2026-12-01';
   return parsed.toISOString().slice(0, 10);
-}
-
-function trimMetaDescription(text: string, max = 155): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  if (clean.length <= max) return clean;
-  const sliced = clean.slice(0, max - 1);
-  const lastSpace = sliced.lastIndexOf(' ');
-  return `${(lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:.\-–—]+$/, '')}.`;
 }
 
 function buildProductSchema(origin: string, product: Product): Record<string, unknown> {
@@ -117,7 +114,7 @@ function buildArticleSchema(origin: string, article: BlogArticle): Record<string
     '@type': 'BlogPosting',
     '@id': `${articleUrl}#article`,
     headline: article.title,
-    description: trimMetaDescription(article.excerpt),
+    description: ARTICLE_META_DESCRIPTIONS[article.id] || article.excerpt,
     image: toAbsoluteUrl(origin, article.image),
     keywords: article.keywords.join(', '),
     datePublished: `${isoDate}T09:00:00+05:30`,
@@ -163,7 +160,19 @@ export function applyRouteSeo(
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: 'Cherry',
+    alternateName: 'Cherry Beauty',
     url: `${origin}/`,
+    foundingDate: '2024',
+    areaServed: 'IN',
+    knowsAbout: [
+      'Skincare',
+      'Makeup',
+      'Beauty',
+      'Vitamin C',
+      'Hyaluronic Acid',
+      'Perfume',
+      'Refillable Packaging',
+    ],
     logo: {
       '@type': 'ImageObject',
       url: toAbsoluteUrl(origin, ASSETS.lipGlaze),
@@ -193,7 +202,7 @@ export function applyRouteSeo(
 
   if (detailProduct) {
     const title = `${detailProduct.name} — Cherry`;
-    const metaDesc = trimMetaDescription(detailProduct.description);
+    const metaDesc = PRODUCT_META_DESCRIPTIONS[detailProduct.id] || detailProduct.description;
     const canonical = toAbsoluteUrl(origin, getProductPath(detailProduct.id));
     const imageUrl = toAbsoluteUrl(origin, detailProduct.image);
     document.title = title;
@@ -229,11 +238,12 @@ export function applyRouteSeo(
       const canonical = toAbsoluteUrl(origin, getArticlePath(article.id));
       const imageUrl = toAbsoluteUrl(origin, article.image);
       const isoDate = `${parsePublishedIso(article.publishedDate)}T09:00:00+05:30`;
+      const articleMetaDesc = ARTICLE_META_DESCRIPTIONS[article.id] || article.excerpt;
       document.title = title;
       upsertCanonical(canonical);
-      upsertMeta('name', 'description', article.excerpt);
+      upsertMeta('name', 'description', articleMetaDesc);
       upsertMeta('property', 'og:title', title);
-      upsertMeta('property', 'og:description', article.excerpt);
+      upsertMeta('property', 'og:description', articleMetaDesc);
       upsertMeta('property', 'og:url', canonical);
       upsertMeta('property', 'og:image', imageUrl);
       upsertMeta('property', 'og:image:alt', article.imageAlt);
@@ -242,7 +252,7 @@ export function applyRouteSeo(
       upsertMeta('property', 'article:published_time', isoDate);
       upsertMeta('property', 'article:modified_time', isoDate);
       upsertMeta('name', 'twitter:title', title);
-      upsertMeta('name', 'twitter:description', article.excerpt);
+      upsertMeta('name', 'twitter:description', articleMetaDesc);
       upsertMeta('name', 'twitter:image', imageUrl);
 
       setJsonLd([
@@ -271,21 +281,7 @@ export function applyRouteSeo(
     contact: { path: ASSETS.packagingDuo, alt: 'Cherry refillable beauty vessels at Mumbai atelier' },
   };
 
-  const descriptions: Record<AppPage, string> = {
-    home: 'Shop Cherry skincare-infused lip tints, cheek balms, vitamin C serums, refillable compacts, and black cherry Eau de Parfum. Vegan and dermatologist-tested.',
-    products:
-      'Browse Cherry makeup, hydrating skincare serums, ceramide night cream, and Eau de Parfum crafted with cold-pressed cherry seed oil and refillable vessels.',
-    holiday:
-      'Save 25% on three Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in refillable gift sets.',
-    blog:
-      'Read The Cherry Journal for simple answers on skincare routines, vitamin C, hyaluronic acid, makeup based on skin tone, brushes, perfume, and odour care.',
-    about:
-      'Discover why Cherry blends cold-pressed cherry seed oil and plant squalane into refillable vegan makeup and skincare crafted across Mumbai and Seoul.',
-    contact:
-      'Contact Cherry Mumbai Atelier at 14 Kala Ghoda Lane, Fort for shade matching, refill pods, order support, and holiday gifting. Replies in one business day.',
-  };
-
-  const description = descriptions[page];
+  const description = PAGE_META_DESCRIPTIONS[page];
   const ogImg = toAbsoluteUrl(origin, pageImages[page].path);
   document.title = title;
   upsertCanonical(canonical);
