@@ -202,11 +202,12 @@ export function applyRouteSeo(
     description:
       'Skincare-infused makeup, botanical serums, and fine cherry fragrance crafted in refillable vessels.',
     email: 'hello@cherrybeauty.in',
-    telephone: '+91 22 4890 1120',
+    telephone: '+91-22-4890-1120',
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: '+91 22 4890 1120',
+        url: `${origin}/contact`,
+        telephone: '+91-22-4890-1120',
         email: 'hello@cherrybeauty.in',
         contactType: 'customer service',
         areaServed: 'IN',
@@ -498,7 +499,7 @@ export function applyRouteSeo(
       name: 'Cherry — Mumbai Atelier',
       url: canonical,
       image: toAbsoluteUrl(origin, ASSETS.aboutAtelierHero),
-      telephone: '+91 22 4890 1120',
+      telephone: '+91-22-4890-1120',
       email: 'hello@cherrybeauty.in',
       priceRange: '₹₹',
       address: {

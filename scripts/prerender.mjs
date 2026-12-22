@@ -74,7 +74,7 @@ const organizationNode = {
     'Refillable Packaging',
   ],
   email: 'hello@cherrybeauty.in',
-  telephone: '+91 22 4890 1120',
+  telephone: '+91-22-4890-1120',
   description:
     'Skincare-infused makeup, botanical serums, and fine cherry fragrance crafted in refillable vessels.',
   logo: {
@@ -90,7 +90,8 @@ const organizationNode = {
   contactPoint: [
     {
       '@type': 'ContactPoint',
-      telephone: '+91 22 4890 1120',
+      url: `${ORIGIN}/contact`,
+      telephone: '+91-22-4890-1120',
       email: 'hello@cherrybeauty.in',
       contactType: 'customer service',
       areaServed: 'IN',
@@ -135,7 +136,7 @@ const storeNode = {
   name: 'Cherry — Mumbai Atelier',
   url: `${ORIGIN}/contact`,
   image: toAbsolute(ASSETS.aboutAtelierHero),
-  telephone: '+91 22 4890 1120',
+  telephone: '+91-22-4890-1120',
   email: 'hello@cherrybeauty.in',
   priceRange: '₹₹',
   address: {
@@ -364,6 +365,7 @@ function buildHead({
     <meta name="twitter:title" content="${escapeHtml(title)}" />
     <meta name="twitter:description" content="${escapeHtml(safeDesc)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
