@@ -11,12 +11,12 @@ export const PAGE_PATHS: Record<AppPage, string> = {
 };
 
 export const PAGE_TITLES: Record<AppPage, string> = {
-  home: 'Cherry — Skincare-Infused Makeup',
-  products: 'Products — Cherry',
-  holiday: 'Christmas Sale (25% Off) — Cherry',
-  blog: 'Blog — Cherry',
-  about: 'About Us — Cherry',
-  contact: 'Contact Us — Cherry',
+  home: 'Cherry — Skincare-Infused Makeup & Serums',
+  products: 'Shop Makeup, Skincare & Perfume — Cherry',
+  holiday: 'Christmas Sale: 25% Off Combos — Cherry',
+  blog: 'The Cherry Journal: Skincare & Beauty Blog',
+  about: 'About Us: Refillable Botanical Beauty — Cherry',
+  contact: 'Contact Our Mumbai Atelier & Support — Cherry',
 };
 
 export const PRODUCT_SLUGS: Record<string, string> = {

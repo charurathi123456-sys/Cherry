@@ -57,10 +57,19 @@ function parsePublishedIso(displayDate: string): string {
   return parsed.toISOString().slice(0, 10);
 }
 
+function trimMetaDescription(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:.\-–—]+$/, '')}.`;
+}
+
 function buildProductSchema(origin: string, product: Product): Record<string, unknown> {
   const price = getEffectivePrice(product);
   return {
     '@type': 'Product',
+    '@id': `${toAbsoluteUrl(origin, getProductPath(product.id))}#product`,
     name: product.name,
     description: product.description,
     image: toAbsoluteUrl(origin, product.image),
@@ -76,10 +85,11 @@ function buildProductSchema(origin: string, product: Product): Record<string, un
       url: toAbsoluteUrl(origin, getProductPath(product.id)),
       priceCurrency: 'INR',
       price: String(price),
+      priceValidUntil: '2027-12-31',
+      itemCondition: 'https://schema.org/NewCondition',
       availability: 'https://schema.org/InStock',
       seller: {
-        '@type': 'Organization',
-        name: 'Cherry',
+        '@id': `${origin}/#organization`,
       },
     },
   };
@@ -104,10 +114,10 @@ function buildArticleSchema(origin: string, article: BlogArticle): Record<string
   const isoDate = parsePublishedIso(article.publishedDate);
   const articleUrl = toAbsoluteUrl(origin, getArticlePath(article.id));
   return {
-    '@type': ['Article', 'BlogPosting'],
+    '@type': 'BlogPosting',
     '@id': `${articleUrl}#article`,
     headline: article.title,
-    description: article.excerpt,
+    description: trimMetaDescription(article.excerpt),
     image: toAbsoluteUrl(origin, article.image),
     keywords: article.keywords.join(', '),
     datePublished: `${isoDate}T09:00:00+05:30`,
@@ -119,8 +129,6 @@ function buildArticleSchema(origin: string, article: BlogArticle): Record<string
     },
     publisher: {
       '@id': `${origin}/#organization`,
-      '@type': 'Organization',
-      name: 'Cherry',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -156,12 +164,28 @@ export function applyRouteSeo(
     '@id': `${origin}/#organization`,
     name: 'Cherry',
     url: `${origin}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: toAbsoluteUrl(origin, ASSETS.lipGlaze),
+    },
+    image: toAbsoluteUrl(origin, ASSETS.lipGlaze),
+    description:
+      'Skincare-infused makeup, botanical serums, and fine cherry fragrance crafted in refillable vessels.',
     email: 'hello@cherrybeauty.in',
     telephone: '+91 22 4890 1120',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+91 22 4890 1120',
+      email: 'hello@cherrybeauty.in',
+      contactType: 'customer service',
+      areaServed: 'IN',
+      availableLanguage: 'English',
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: '14, Kala Ghoda Lane, Fort',
       addressLocality: 'Mumbai',
+      addressRegion: 'MH',
       postalCode: '400001',
       addressCountry: 'IN',
     },
@@ -169,20 +193,21 @@ export function applyRouteSeo(
 
   if (detailProduct) {
     const title = `${detailProduct.name} — Cherry`;
+    const metaDesc = trimMetaDescription(detailProduct.description);
     const canonical = toAbsoluteUrl(origin, getProductPath(detailProduct.id));
     const imageUrl = toAbsoluteUrl(origin, detailProduct.image);
     document.title = title;
     upsertCanonical(canonical);
-    upsertMeta('name', 'description', detailProduct.description);
+    upsertMeta('name', 'description', metaDesc);
     upsertMeta('property', 'og:title', title);
-    upsertMeta('property', 'og:description', detailProduct.description);
+    upsertMeta('property', 'og:description', metaDesc);
     upsertMeta('property', 'og:url', canonical);
     upsertMeta('property', 'og:image', imageUrl);
     upsertMeta('property', 'og:image:alt', detailProduct.imageAlt);
     upsertMeta('property', 'og:locale', 'en_IN');
     upsertMeta('property', 'og:type', 'product');
     upsertMeta('name', 'twitter:title', title);
-    upsertMeta('name', 'twitter:description', detailProduct.description);
+    upsertMeta('name', 'twitter:description', metaDesc);
     upsertMeta('name', 'twitter:image', imageUrl);
 
     setJsonLd([
@@ -251,7 +276,7 @@ export function applyRouteSeo(
     products:
       'Browse Cherry makeup, hydrating skincare serums, ceramide night cream, and Eau de Parfum crafted with cold-pressed cherry seed oil and refillable vessels.',
     holiday:
-      'Save 25% on three curated Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in keepsake refillable sets.',
+      'Save 25% on three Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in refillable gift sets.',
     blog:
       'Read The Cherry Journal for simple answers on skincare routines, vitamin C, hyaluronic acid, makeup based on skin tone, brushes, perfume, and odour care.',
     about:
@@ -372,8 +397,11 @@ export function applyRouteSeo(
               '@type': 'Offer',
               priceCurrency: 'INR',
               price: String(combo.price),
+              priceValidUntil: '2027-12-31',
+              itemCondition: 'https://schema.org/NewCondition',
               availability: 'https://schema.org/InStock',
               url: canonical,
+              seller: { '@id': `${origin}/#organization` },
             },
           },
         })),
@@ -434,10 +462,13 @@ export function applyRouteSeo(
     },
     {
       '@type': 'HealthAndBeautyBusiness',
+      '@id': `${origin}/#store`,
       name: 'Cherry — Mumbai Atelier',
       url: canonical,
+      image: toAbsoluteUrl(origin, ASSETS.aboutAtelierHero),
       telephone: '+91 22 4890 1120',
       email: 'hello@cherrybeauty.in',
+      priceRange: '₹₹',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '14, Kala Ghoda Lane, Fort',

@@ -45,6 +45,14 @@ function toIsoDate(displayDate) {
   return parsed.toISOString().slice(0, 10);
 }
 
+function trimMetaDescription(text, max = 155) {
+  const clean = String(text).replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const sliced = clean.slice(0, max - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced).replace(/[,;:.\-–—]+$/, '')}.`;
+}
+
 const organizationNode = {
   '@type': 'Organization',
   '@id': `${ORIGIN}/#organization`,
@@ -54,7 +62,19 @@ const organizationNode = {
   telephone: '+91 22 4890 1120',
   description:
     'Skincare-infused makeup, botanical serums, and fine cherry fragrance crafted in refillable vessels.',
-  logo: toAbsolute(ASSETS.lipGlaze),
+  logo: {
+    '@type': 'ImageObject',
+    url: toAbsolute(ASSETS.lipGlaze),
+  },
+  image: toAbsolute(ASSETS.lipGlaze),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+91 22 4890 1120',
+    email: 'hello@cherrybeauty.in',
+    contactType: 'customer service',
+    areaServed: 'IN',
+    availableLanguage: 'English',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14, Kala Ghoda Lane, Fort',
@@ -79,6 +99,7 @@ const storeNode = {
   '@id': `${ORIGIN}/#store`,
   name: 'Cherry — Mumbai Atelier',
   url: `${ORIGIN}/contact`,
+  image: toAbsolute(ASSETS.aboutAtelierHero),
   telephone: '+91 22 4890 1120',
   email: 'hello@cherrybeauty.in',
   priceRange: '₹₹',
@@ -137,6 +158,7 @@ function buildProductSchema(product) {
       url,
       priceCurrency: 'INR',
       price: String(price),
+      priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@id': `${ORIGIN}/#organization` },
@@ -148,10 +170,10 @@ function buildArticleSchema(article) {
   const isoDate = toIsoDate(article.publishedDate);
   const url = toAbsolute(getArticlePath(article.id));
   return {
-    '@type': ['Article', 'BlogPosting'],
+    '@type': 'BlogPosting',
     '@id': `${url}#article`,
     headline: article.title,
-    description: article.excerpt,
+    description: trimMetaDescription(article.excerpt),
     image: toAbsolute(article.image),
     keywords: article.keywords.join(', '),
     datePublished: `${isoDate}T09:00:00+05:30`,
@@ -284,6 +306,7 @@ function buildHead({
 }) {
   const canonical = toAbsolute(routePath);
   const ogImage = toAbsolute(imagePath);
+  const safeDesc = trimMetaDescription(description);
   const extraArticleMeta = articleIsoDate
     ? `\n    <meta property="article:published_time" content="${articleIsoDate}" />\n    <meta property="article:modified_time" content="${articleIsoDate}" />`
     : '';
@@ -293,9 +316,9 @@ function buildHead({
     <meta name="google-site-verification" content="-53KMxnHH73tB1NEaovE2p0rWr9GKaHpLbxRmh3hTnU" />
     <title>${escapeHtml(title)}</title>
     <link rel="canonical" href="${escapeHtml(canonical)}" />
-    <meta name="description" content="${escapeHtml(description)}" />
+    <meta name="description" content="${escapeHtml(safeDesc)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
-    <meta property="og:description" content="${escapeHtml(description)}" />
+    <meta property="og:description" content="${escapeHtml(safeDesc)}" />
     <meta property="og:url" content="${escapeHtml(canonical)}" />
     <meta property="og:image" content="${escapeHtml(ogImage)}" />
     <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
@@ -304,7 +327,7 @@ function buildHead({
     <meta property="og:type" content="${escapeHtml(ogType)}" />${extraArticleMeta}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(title)}" />
-    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <meta name="twitter:description" content="${escapeHtml(safeDesc)}" />
     <meta name="twitter:image" content="${escapeHtml(ogImage)}" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -402,6 +425,18 @@ routes.push({
         url: toAbsolute('/shop'),
         description:
           'Browse Cherry makeup, hydrating skincare serums, ceramide night cream, and Eau de Parfum crafted with cold-pressed cherry seed oil and refillable vessels.',
+        mainEntity: { '@id': `${toAbsolute('/shop')}#itemlist` },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${toAbsolute('/shop')}#itemlist`,
+        name: 'Cherry Product Catalog',
+        numberOfItems: PRODUCTS.length,
+        itemListElement: PRODUCTS.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: { '@id': `${toAbsolute(getProductPath(p.id))}#product` },
+        })),
       },
       ...PRODUCTS.map((p) => buildProductSchema(p)),
       buildBreadcrumb([
@@ -487,7 +522,7 @@ routes.push({
   head: buildHead({
     title: PAGE_TITLES.holiday,
     description:
-      'Save 25% on three curated Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in keepsake refillable sets.',
+      'Save 25% on three Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in refillable gift sets.',
     routePath: '/sale',
     imagePath: ASSETS.packagingDuo,
     imageAlt: 'Cherry Christmas Sale 25% off holiday gift sets',
@@ -499,6 +534,17 @@ routes.push({
         url: toAbsolute('/sale'),
         description:
           'Three curated Cherry gift combos at 25% off in refillable keepsake packaging.',
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${toAbsolute('/sale')}#itemlist`,
+        name: 'Christmas Sale Combos',
+        numberOfItems: COMBOS.length,
+        itemListElement: COMBOS.map((combo, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: { '@id': `${toAbsolute('/sale')}#${combo.id}` },
+        })),
       },
       ...COMBOS.map((combo) => ({
         '@type': 'Product',
@@ -514,6 +560,7 @@ routes.push({
           url: toAbsolute('/sale'),
           priceCurrency: 'INR',
           price: String(combo.salePrice),
+          priceValidUntil: '2027-12-31',
           availability: 'https://schema.org/InStock',
           itemCondition: 'https://schema.org/NewCondition',
           seller: { '@id': `${ORIGIN}/#organization` },
