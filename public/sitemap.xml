@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Pages -->
   <url>
-    <loc>https://cherrybeauty.in/</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/sale</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/sale</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/blog</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/about</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/about</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/contact</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/contact</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -40,55 +40,55 @@
 
   <!-- Products -->
   <url>
-    <loc>https://cherrybeauty.in/shop/lip-glaze</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/lip-glaze</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/cheek-balm</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/cheek-balm</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/concealer</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/concealer</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/bb-cream</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/bb-cream</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/foundation</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/foundation</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/skin-dew</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/skin-dew</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/vitamin-c</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/vitamin-c</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/night-cream</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/night-cream</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/shop/perfume</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/shop/perfume</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -96,25 +96,25 @@
 
   <!-- Blog Articles -->
   <url>
-    <loc>https://cherrybeauty.in/blog/skincare</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/blog/skincare</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog/makeup</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/blog/makeup</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog/perfume</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/blog/perfume</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cherrybeauty.in/blog/rituals</loc>
+    <loc>https://cherry-azure-kappa.vercel.app/blog/rituals</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

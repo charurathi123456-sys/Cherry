@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cherrybeauty.in/sitemap.xml
+Sitemap: https://cherry-azure-kappa.vercel.app/sitemap.xml
