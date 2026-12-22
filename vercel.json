@@ -1,7 +1,8 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|images/|videos/|sitemap\\.xml|robots\\.txt|favicon\\.ico).*)",
+      "source": "/((?!assets/|images/|videos/|sitemap\\.xml|robots\\.txt|favicon\\.ico|shop(?:/.*)?|sale|blog(?:/.*)?|about|contact).*)",
       "destination": "/index.html"
     }
   ],

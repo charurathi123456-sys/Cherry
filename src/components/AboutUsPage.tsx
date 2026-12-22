@@ -1,3 +1,4 @@
+import { MouseEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { ASSETS } from '../data/catalog';
 import { SmartImage } from './SmartImage';
@@ -5,12 +6,19 @@ import { SmartImage } from './SmartImage';
 interface AboutUsPageProps {
   onExploreProducts: () => void;
   onOpenBrandQuery: () => void;
+  onNavigatePath: (path: string) => void;
 }
 
 export function AboutUsPage({
   onExploreProducts,
   onOpenBrandQuery,
+  onNavigatePath,
 }: AboutUsPageProps) {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigatePath(path);
+  };
   return (
     <main className="flex-1">
       {/* Editorial Hero Band */}
@@ -20,20 +28,40 @@ export function AboutUsPage({
             <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
               Our Story
             </span>
-            <h1 className="font-display font-semibold text-[32px] md:text-[52px] lg:text-[56px] leading-[1.1] tracking-[-1px] text-[#231A0F] text-balance">
-              Skin-first color, rooted in ripe cherry botanicals.
+            <h1 className="font-display font-semibold text-[32px] md:text-[48px] lg:text-[52px] leading-[1.1] tracking-[-1px] text-[#231A0F] text-balance">
+              Why does Cherry blend skincare into everyday makeup?
             </h1>
             <p className="font-body text-[16px] leading-[24px] text-[#231A0F] max-w-prose">
-              Cherry began with a simple frustration: lip and cheek tints felt sticky, dried out by noon, and came wrapped in disposable plastic. We blended cold-pressed cherry seed oil with weightless mineral pigment so color feels like serum.
+              Because traditional lip and cheek tints felt sticky, dried out by noon, and came wrapped in disposable plastic. We suspend weightless pigment in cold-pressed cherry seed oil and plant squalane—learn more in our{' '}
+              <a
+                href="/blog/skincare"
+                onClick={(e) => handleLinkClick(e, '/blog/skincare')}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                skincare routine guide
+              </a>{' '}
+              or visit our{' '}
+              <a
+                href="/contact"
+                onClick={(e) => handleLinkClick(e, '/contact')}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                Mumbai atelier
+              </a>
+              .
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
-                type="button"
-                onClick={onExploreProducts}
+              <a
+                href="/shop"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onExploreProducts();
+                }}
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#7D111B] text-white font-label text-[14px] leading-[20px] font-semibold hover:bg-[#59000C] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D5C4B2]"
               >
                 Explore all products
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={onOpenBrandQuery}
@@ -197,14 +225,18 @@ export function AboutUsPage({
               Every Cherry compact, serum dropper, and lip wand is built to outlast its first fill. When you run out, pop in a fresh mono-material refill pod and keep the outer vessel on your shelf.
             </p>
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={onExploreProducts}
+              <a
+                href="/shop"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onExploreProducts();
+                }}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#7D111B] text-white font-label text-[14px] leading-[20px] font-semibold hover:bg-[#59000C] transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7D111B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#D5C4B2]"
               >
                 <span>Browse the collection</span>
                 <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </div>
 

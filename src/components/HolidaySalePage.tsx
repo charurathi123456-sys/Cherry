@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { ArrowLeft, ArrowRight, MessageSquare, ShoppingBag } from 'lucide-react';
 import { ASSETS, SHADES, formatINR } from '../data/catalog';
 import { SmartImage } from './SmartImage';
@@ -19,6 +19,7 @@ interface HolidaySalePageProps {
   onExploreProducts: () => void;
   onAddComboToBag: (combo: ComboSelection) => void;
   onAskComboQuery: (combo: ComboSelection) => void;
+  onNavigatePath: (path: string) => void;
 }
 
 const TINT_SHADES = ['bing', 'cashmere', 'blossom'] as const;
@@ -28,7 +29,13 @@ export function HolidaySalePage({
   onExploreProducts,
   onAddComboToBag,
   onAskComboQuery,
+  onNavigatePath,
 }: HolidaySalePageProps) {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigatePath(path);
+  };
   const [duoLipShade, setDuoLipShade] = useState<string>('bing');
   const [duoCheekShade, setDuoCheekShade] = useState<string>('cashmere');
   const [scentLipShade, setScentLipShade] = useState<string>('bing');
@@ -131,14 +138,18 @@ export function HolidaySalePage({
       {/* Festive Deep Cherry Editorial Header */}
       <section className="bg-[#7D111B] text-white py-10 md:py-14 border-b border-[#59000C]">
         <div className="max-w-[1200px] mx-auto px-4 md:px-6 flex flex-col gap-5">
-          <button
-            type="button"
-            onClick={onBackHome}
+          <a
+            href="/"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onBackHome();
+            }}
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FFDAD8] hover:text-white transition-colors w-fit whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D5C4B2] rounded-sm"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Home</span>
-          </button>
+          </a>
 
           <div className="flex flex-col gap-2 max-w-[680px]">
             <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold text-[#FFDAD8]">
@@ -196,7 +207,23 @@ export function HolidaySalePage({
             </div>
 
             <p className="text-[15px] leading-[22px] text-[#584140]">
-              Our bestselling everyday pairing—one full-size <span className="font-semibold text-[#231A0F]">Lip &amp; Cheek Glaze</span> (6 ml) and one refillable <span className="font-semibold text-[#231A0F]">Cheek Balm Compact</span> (7 g).
+              Our bestselling everyday pairing—one full-size{' '}
+              <a
+                href="/shop/lip-glaze"
+                onClick={(e) => handleLinkClick(e, '/shop/lip-glaze')}
+                className="font-semibold text-[#231A0F] hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+              >
+                Lip &amp; Cheek Glaze
+              </a>{' '}
+              (6 ml) and one refillable{' '}
+              <a
+                href="/shop/cheek-balm"
+                onClick={(e) => handleLinkClick(e, '/shop/cheek-balm')}
+                className="font-semibold text-[#231A0F] hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+              >
+                Cheek Balm Compact
+              </a>{' '}
+              (7 g).
             </p>
 
             <div className="pt-3 border-t border-[#DFBFBD] flex flex-col gap-4">
@@ -282,15 +309,33 @@ export function HolidaySalePage({
 
             <div className="pt-3 border-t border-[#DFBFBD] flex flex-col gap-2 text-[14px] text-[#231A0F]">
               <div className="flex items-baseline justify-between gap-2">
-                <span>Cherry Skin Dew Serum · 30 ml</span>
+                <a
+                  href="/shop/skin-dew"
+                  onClick={(e) => handleLinkClick(e, '/shop/skin-dew')}
+                  className="hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+                >
+                  Cherry Skin Dew Serum · 30 ml
+                </a>
                 <span className="text-[#584140] tabular-nums">{formatINR(2450)}</span>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <span>Vitamin C + Cherry Elixir · 30 ml</span>
+                <a
+                  href="/shop/vitamin-c"
+                  onClick={(e) => handleLinkClick(e, '/shop/vitamin-c')}
+                  className="hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+                >
+                  Vitamin C + Cherry Elixir · 30 ml
+                </a>
                 <span className="text-[#584140] tabular-nums">{formatINR(2650)}</span>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <span>Barrier Glow Cream · 50 ml</span>
+                <a
+                  href="/shop/night-cream"
+                  onClick={(e) => handleLinkClick(e, '/shop/night-cream')}
+                  className="hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+                >
+                  Barrier Glow Cream · 50 ml
+                </a>
                 <span className="text-[#584140] tabular-nums">{formatINR(2750)}</span>
               </div>
             </div>
@@ -361,7 +406,23 @@ export function HolidaySalePage({
             </div>
 
             <p className="text-[15px] leading-[22px] text-[#584140]">
-              Pair our full-size black cherry and amber <span className="font-semibold text-[#231A0F]">Cherry Eau de Parfum</span> (50 ml) with your choice of sheer <span className="font-semibold text-[#231A0F]">Lip &amp; Cheek Glaze</span> (6 ml).
+              Pair our full-size black cherry and amber{' '}
+              <a
+                href="/shop/perfume"
+                onClick={(e) => handleLinkClick(e, '/shop/perfume')}
+                className="font-semibold text-[#231A0F] hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+              >
+                Cherry Eau de Parfum
+              </a>{' '}
+              (50 ml) with your choice of sheer{' '}
+              <a
+                href="/shop/lip-glaze"
+                onClick={(e) => handleLinkClick(e, '/shop/lip-glaze')}
+                className="font-semibold text-[#231A0F] hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD]"
+              >
+                Lip &amp; Cheek Glaze
+              </a>{' '}
+              (6 ml).
             </p>
 
             <div className="pt-3 border-t border-[#DFBFBD]">
@@ -399,14 +460,18 @@ export function HolidaySalePage({
               Explore every makeup, skincare, and fragrance item individually.
             </span>
           </div>
-          <button
-            type="button"
-            onClick={onExploreProducts}
+          <a
+            href="/shop"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              onExploreProducts();
+            }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#7D111B] text-white font-label text-[14px] font-semibold hover:bg-[#59000C] transition-colors whitespace-nowrap"
           >
             <span>Browse all products</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </section>
     </main>

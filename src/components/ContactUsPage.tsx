@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, MouseEvent, useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -8,11 +8,14 @@ import {
   Phone,
 } from 'lucide-react';
 import { ASSETS, SubmittedQuery } from '../data/catalog';
+import { CONTACT_FAQS } from '../data/faqs';
+import { FaqSection } from './FaqSection';
 import { SmartImage } from './SmartImage';
 
 interface ContactUsPageProps {
   onSubmitQuery: (entry: Omit<SubmittedQuery, 'id' | 'createdAt'>) => SubmittedQuery;
   onShowToast: (message: string) => void;
+  onNavigatePath: (path: string) => void;
 }
 
 const CONTACT_TOPICS = [
@@ -25,7 +28,13 @@ const CONTACT_TOPICS = [
 export function ContactUsPage({
   onSubmitQuery,
   onShowToast,
+  onNavigatePath,
 }: ContactUsPageProps) {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigatePath(path);
+  };
   const [selectedTopic, setSelectedTopic] = useState<string>(CONTACT_TOPICS[0]);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -78,11 +87,27 @@ export function ContactUsPage({
           <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
             Get In Touch
           </span>
-          <h1 className="font-display font-semibold text-[32px] md:text-[52px] lg:text-[56px] leading-[1.08] tracking-[-1px] text-[#231A0F] text-balance">
-            Ask us about shades, refills, or orders.
+          <h1 className="font-display font-semibold text-[32px] md:text-[48px] lg:text-[52px] leading-[1.1] tracking-[-1px] text-[#231A0F] text-balance">
+            Need help choosing a shade, refill, or order?
           </h1>
           <p className="font-body text-[16px] leading-[24px] text-[#231A0F] max-w-prose">
-            Our beauty specialists in Mumbai reply within one business day.
+            Our beauty specialists in Mumbai reply within one business day. Before writing, you can also explore our{' '}
+            <a
+              href="/blog/makeup"
+              onClick={(e) => handleLinkClick(e, '/blog/makeup')}
+              className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+            >
+              skin-tone shade guide
+            </a>{' '}
+            or browse{' '}
+            <a
+              href="/shop"
+              onClick={(e) => handleLinkClick(e, '/shop')}
+              className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+            >
+              all Cherry products
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -345,6 +370,16 @@ export function ContactUsPage({
           </div>
         </div>
       </section>
+
+      <FaqSection
+        id="contact-faqs"
+        kicker="Studio & Order FAQs"
+        heading="Answers before you write"
+        intro="Quick details about shade matching, refill pods, Mumbai atelier visits, and holiday gifting."
+        items={CONTACT_FAQS}
+        surface="linen"
+        onNavigatePath={onNavigatePath}
+      />
     </main>
   );
 }

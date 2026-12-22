@@ -15,6 +15,7 @@ import {
   getEffectivePrice,
 } from './data/catalog';
 import { BlogArticle } from './data/blog';
+import { HOME_FAQS } from './data/faqs';
 import {
   PAGE_TITLES,
   getArticlePath,
@@ -37,6 +38,7 @@ import { HolidaySalePage, ComboSelection } from './components/HolidaySalePage';
 import { BlogPage } from './components/BlogPage';
 import { AboutUsPage } from './components/AboutUsPage';
 import { ContactUsPage } from './components/ContactUsPage';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { ProductModal } from './components/ProductModal';
 import { BagDrawer, DrawerTab } from './components/BagDrawer';
@@ -184,6 +186,20 @@ export default function App() {
     }
   };
 
+  const handleNavigatePath = (path: string) => {
+    const parsed = parseRoute(path);
+    const canonical = getCanonicalPath(parsed);
+    setActivePage(parsed.page);
+    setActiveArticleId(parsed.articleId);
+    setDetailProduct(
+      parsed.productId ? PRODUCTS.find((p) => p.id === parsed.productId) || null : null
+    );
+    pushRoute(canonical, getRouteTitle(parsed));
+    if (!parsed.productId && !parsed.articleId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
 
   const upsertBagItem = (newItem: Omit<BagItem, 'quantity'>) => {
@@ -323,6 +339,7 @@ export default function App() {
           <EditorialCampaign
             onExploreProducts={() => handleNavigate('products')}
             onOpenAbout={() => handleNavigate('about')}
+            onNavigatePath={handleNavigatePath}
           />
 
           <ShadeSwatchBar
@@ -340,6 +357,16 @@ export default function App() {
             onAskQueryProduct={handleAskQueryProduct}
             onViewAllProducts={() => handleNavigate('products')}
           />
+
+          <FaqSection
+            id="home-faqs"
+            kicker="Frequently Asked Questions"
+            heading="Common questions about Cherry"
+            intro="Quick answers on skincare-infused makeup, undertone matching, refills, and our 25% off holiday combos."
+            items={HOME_FAQS}
+            surface="linen"
+            onNavigatePath={handleNavigatePath}
+          />
         </main>
       ) : activePage === 'products' ? (
         <ProductsPage
@@ -348,6 +375,7 @@ export default function App() {
           onOpenProduct={handleOpenProduct}
           onAddToBag={handleAddProductToBag}
           onAskQueryProduct={handleAskQueryProduct}
+          onNavigatePath={handleNavigatePath}
         />
       ) : activePage === 'holiday' ? (
         <HolidaySalePage
@@ -355,6 +383,7 @@ export default function App() {
           onExploreProducts={() => handleNavigate('products')}
           onAddComboToBag={handleAddComboToBag}
           onAskComboQuery={handleAskComboQuery}
+          onNavigatePath={handleNavigatePath}
         />
       ) : activePage === 'blog' ? (
         <BlogPage
@@ -365,6 +394,7 @@ export default function App() {
             if (match) handleOpenProduct(match);
           }}
           onAskBlogQuery={(subject, msg) => handleOpenQuery(subject, msg)}
+          onNavigatePath={handleNavigatePath}
         />
       ) : activePage === 'about' ? (
         <AboutUsPage
@@ -375,11 +405,13 @@ export default function App() {
               'Hi Cherry team, I have a question about your ingredients, refills, or stockists.'
             )
           }
+          onNavigatePath={handleNavigatePath}
         />
       ) : (
         <ContactUsPage
           onSubmitQuery={handleSubmitQuery}
           onShowToast={showToast}
+          onNavigatePath={handleNavigatePath}
         />
       )}
 

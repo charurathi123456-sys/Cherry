@@ -1,7 +1,9 @@
 import { MouseEvent, useEffect, useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
 import { BLOG_ARTICLES, BLOG_TABS, BlogArticle, BlogTopic } from '../data/blog';
+import { BLOG_FAQS } from '../data/faqs';
 import { getArticlePath } from '../utils/router';
+import { FaqSection } from './FaqSection';
 import { SmartImage } from './SmartImage';
 
 interface BlogPageProps {
@@ -9,6 +11,13 @@ interface BlogPageProps {
   onSelectArticle: (articleId: BlogArticle['id'] | null) => void;
   onOpenProductById: (productId: string) => void;
   onAskBlogQuery: (subject: string, message: string) => void;
+  onNavigatePath: (path: string) => void;
+}
+
+function toIsoDate(displayDate: string): string {
+  const parsed = new Date(displayDate);
+  if (Number.isNaN(parsed.getTime())) return '2026-12-01';
+  return parsed.toISOString().slice(0, 10);
 }
 
 export function BlogPage({
@@ -16,6 +25,7 @@ export function BlogPage({
   onSelectArticle,
   onOpenProductById,
   onAskBlogQuery,
+  onNavigatePath,
 }: BlogPageProps) {
   const [activeTopic, setActiveTopic] = useState<BlogTopic>('all');
 
@@ -48,6 +58,15 @@ export function BlogPage({
     onSelectArticle(articleId);
   };
 
+  const handleInternalClick = (e: MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onSelectArticle(null);
+    onNavigatePath(path);
+  };
+
   return (
     <main className="flex-1">
       {/* Simple Editorial Header Band */}
@@ -57,11 +76,43 @@ export function BlogPage({
             <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
               The Cherry Journal
             </span>
-            <h1 className="font-display font-semibold text-[32px] md:text-[52px] lg:text-[56px] leading-[1.08] tracking-[-1px] text-[#231A0F] text-balance">
-              Notes on skin, pigment &amp; scent.
+            <h1 className="font-display font-semibold text-[32px] md:text-[48px] lg:text-[52px] leading-[1.1] tracking-[-1px] text-[#231A0F] text-balance">
+              What should you know about skincare, makeup &amp; perfume?
             </h1>
             <p className="font-body text-[16px] leading-[24px] text-[#231A0F] max-w-prose">
-              Four short reads on building a calm skincare routine, honest makeup tips based on skin tone, cherry perfume craft, and cleaner everyday beauty habits.
+              Four short guides answering everyday beauty questions—from pairing{' '}
+              <a
+                href="/blog/skincare"
+                onClick={(e) => handleArticleClick(e, 'skincare')}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                vitamin C &amp; hyaluronic acid
+              </a>{' '}
+              to matching{' '}
+              <a
+                href="/blog/makeup"
+                onClick={(e) => handleArticleClick(e, 'makeup')}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                makeup to skin tone
+              </a>
+              , layering{' '}
+              <a
+                href="/blog/perfume"
+                onClick={(e) => handleArticleClick(e, 'perfume')}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                cherry perfume
+              </a>
+              , and keeping your{' '}
+              <a
+                href="/blog/rituals"
+                onClick={(e) => handleArticleClick(e, 'rituals')}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                brushes &amp; shelf clean
+              </a>
+              .
             </p>
           </div>
 
@@ -152,7 +203,12 @@ export function BlogPage({
                   <span aria-hidden="true" className="mx-1.5 text-[#8B716F]">
                     ·
                   </span>
-                  <span className="text-[#584140]">{article.publishedDate}</span>
+                  <time
+                    dateTime={toIsoDate(article.publishedDate)}
+                    className="text-[#584140]"
+                  >
+                    {article.publishedDate}
+                  </time>
                 </div>
 
                 <a
@@ -211,7 +267,9 @@ export function BlogPage({
                 <span aria-hidden="true">·</span>
                 <span>By {readingArticle.author}</span>
                 <span aria-hidden="true">·</span>
-                <span>{readingArticle.publishedDate}</span>
+                <time dateTime={toIsoDate(readingArticle.publishedDate)}>
+                  {readingArticle.publishedDate}
+                </time>
               </div>
 
               <h2
@@ -223,7 +281,7 @@ export function BlogPage({
 
               <div className="flex flex-col gap-5 pt-2 border-t border-[#DFBFBD]">
                 {readingArticle.sections.map((section, idx) => (
-                  <div key={idx} className="flex flex-col gap-1.5">
+                  <div key={idx} className="flex flex-col items-start gap-1.5">
                     {section.heading && (
                       <h3 className="font-title text-[17px] font-semibold text-[#231A0F]">
                         {section.heading}
@@ -232,8 +290,36 @@ export function BlogPage({
                     <p className="font-body text-[15px] leading-[25px] text-[#584140]">
                       {section.body}
                     </p>
+                    {section.linkLabel && section.linkPath && (
+                      <a
+                        href={section.linkPath}
+                        onClick={(e) => handleInternalClick(e, section.linkPath!)}
+                        className="inline-flex items-center gap-1 font-label text-[13px] font-semibold text-[#7D111B] hover:text-[#59000C] underline underline-offset-4 decoration-[#DFBFBD] hover:decoration-[#7D111B] transition-colors mt-0.5"
+                      >
+                        <span>{section.linkLabel}</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 ))}
+              </div>
+
+              <div className="pt-4 border-t border-[#DFBFBD] flex flex-col gap-2">
+                <span className="font-label text-[12px] uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
+                  Read next
+                </span>
+                <div className="flex flex-wrap gap-x-5 gap-y-2">
+                  {BLOG_ARTICLES.filter((a) => a.id !== readingArticle.id).map((other) => (
+                    <a
+                      key={other.id}
+                      href={getArticlePath(other.id)}
+                      onClick={(e) => handleArticleClick(e, other.id)}
+                      className="text-[13px] font-semibold text-[#231A0F] hover:text-[#7D111B] underline underline-offset-4 decoration-[#DFBFBD] hover:decoration-[#7D111B] transition-colors"
+                    >
+                      {other.topicLabel}
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className="pt-4 border-t border-[#DFBFBD] flex flex-wrap items-center justify-between gap-3">
@@ -272,6 +358,16 @@ export function BlogPage({
           </article>
         </div>
       )}
+
+      <FaqSection
+        id="blog-faqs"
+        kicker="Skincare, Makeup & Scent FAQs"
+        heading="Quick answers from the journal"
+        intro="Clear guidance on vitamin C, hyaluronic acid, makeup brushes, undertones, perfume, and odour care."
+        items={BLOG_FAQS}
+        surface="linen"
+        onNavigatePath={onNavigatePath}
+      />
     </main>
   );
 }

@@ -18,6 +18,7 @@ interface ProductsPageProps {
   onOpenProduct: (product: Product) => void;
   onAddToBag: (product: Product, shadeId: string) => void;
   onAskQueryProduct: (product: Product, shadeId: string) => void;
+  onNavigatePath: (path: string) => void;
 }
 
 export function ProductsPage({
@@ -26,6 +27,7 @@ export function ProductsPage({
   onOpenProduct,
   onAddToBag,
   onAskQueryProduct,
+  onNavigatePath,
 }: ProductsPageProps) {
   const scrollToBand = (id: string) => {
     const el = document.getElementById(id);
@@ -154,9 +156,36 @@ export function ProductsPage({
             <span className="font-label text-[12px] leading-[16px] uppercase tracking-[0.12em] font-semibold text-[#7D111B]">
               Full Catalog
             </span>
-            <h1 className="font-display font-semibold text-[36px] md:text-[56px] leading-[1.08] tracking-[-1px] text-[#231A0F]">
-              All Cherry Products
+            <h1 className="font-display font-semibold text-[32px] md:text-[48px] lg:text-[52px] leading-[1.1] tracking-[-1px] text-[#231A0F] text-balance">
+              Which Cherry makeup, skincare, or perfume fits your routine?
             </h1>
+            <p className="font-body text-[15px] md:text-[16px] leading-[24px] text-[#231A0F] max-w-prose">
+              Explore nine small-batch formulas designed to layer effortlessly. Looking to bundle? Save 25% on three sets in the{' '}
+              <a
+                href="/sale"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigatePath('/sale');
+                }}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                Christmas Sale
+              </a>
+              , or read our{' '}
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onNavigatePath('/blog');
+                }}
+                className="font-semibold text-[#7D111B] underline underline-offset-4 decoration-[#7D111B]/40 hover:decoration-[#7D111B]"
+              >
+                beauty &amp; skincare blog
+              </a>
+              .
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

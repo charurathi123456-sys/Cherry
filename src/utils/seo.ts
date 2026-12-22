@@ -7,6 +7,7 @@ import {
   getEffectivePrice,
 } from '../data/catalog';
 import { BLOG_ARTICLES, BlogArticle } from '../data/blog';
+import { BLOG_FAQS, CONTACT_FAQS, FaqItem, HOME_FAQS } from '../data/faqs';
 import { PAGE_TITLES, getArticlePath, getPagePath, getProductPath } from './router';
 
 const SCHEMA_SCRIPT_ID = 'cherry-page-schema';
@@ -100,14 +101,18 @@ function buildBreadcrumb(
 }
 
 function buildArticleSchema(origin: string, article: BlogArticle): Record<string, unknown> {
+  const isoDate = parsePublishedIso(article.publishedDate);
+  const articleUrl = toAbsoluteUrl(origin, getArticlePath(article.id));
   return {
-    '@type': 'BlogPosting',
+    '@type': ['Article', 'BlogPosting'],
+    '@id': `${articleUrl}#article`,
     headline: article.title,
     description: article.excerpt,
     image: toAbsoluteUrl(origin, article.image),
     keywords: article.keywords.join(', '),
-    datePublished: parsePublishedIso(article.publishedDate),
-    dateModified: parsePublishedIso(article.publishedDate),
+    datePublished: `${isoDate}T09:00:00+05:30`,
+    dateModified: `${isoDate}T09:00:00+05:30`,
+    inLanguage: 'en-IN',
     author: {
       '@type': 'Person',
       name: article.author,
@@ -119,8 +124,22 @@ function buildArticleSchema(origin: string, article: BlogArticle): Record<string
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': toAbsoluteUrl(origin, getArticlePath(article.id)),
+      '@id': articleUrl,
     },
+  };
+}
+
+function buildFaqSchema(items: FaqItem[]): Record<string, unknown> {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
   };
 }
 
@@ -151,15 +170,20 @@ export function applyRouteSeo(
   if (detailProduct) {
     const title = `${detailProduct.name} — Cherry`;
     const canonical = toAbsoluteUrl(origin, getProductPath(detailProduct.id));
+    const imageUrl = toAbsoluteUrl(origin, detailProduct.image);
     document.title = title;
     upsertCanonical(canonical);
     upsertMeta('name', 'description', detailProduct.description);
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', detailProduct.description);
     upsertMeta('property', 'og:url', canonical);
+    upsertMeta('property', 'og:image', imageUrl);
+    upsertMeta('property', 'og:image:alt', detailProduct.imageAlt);
+    upsertMeta('property', 'og:locale', 'en_IN');
     upsertMeta('property', 'og:type', 'product');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', detailProduct.description);
+    upsertMeta('name', 'twitter:image', imageUrl);
 
     setJsonLd([
       organizationNode,
@@ -178,15 +202,23 @@ export function applyRouteSeo(
     if (article) {
       const title = `${article.topicLabel} — Cherry Blog`;
       const canonical = toAbsoluteUrl(origin, getArticlePath(article.id));
+      const imageUrl = toAbsoluteUrl(origin, article.image);
+      const isoDate = `${parsePublishedIso(article.publishedDate)}T09:00:00+05:30`;
       document.title = title;
       upsertCanonical(canonical);
       upsertMeta('name', 'description', article.excerpt);
       upsertMeta('property', 'og:title', title);
       upsertMeta('property', 'og:description', article.excerpt);
       upsertMeta('property', 'og:url', canonical);
+      upsertMeta('property', 'og:image', imageUrl);
+      upsertMeta('property', 'og:image:alt', article.imageAlt);
+      upsertMeta('property', 'og:locale', 'en_IN');
       upsertMeta('property', 'og:type', 'article');
+      upsertMeta('property', 'article:published_time', isoDate);
+      upsertMeta('property', 'article:modified_time', isoDate);
       upsertMeta('name', 'twitter:title', title);
       upsertMeta('name', 'twitter:description', article.excerpt);
+      upsertMeta('name', 'twitter:image', imageUrl);
 
       setJsonLd([
         organizationNode,
@@ -205,30 +237,44 @@ export function applyRouteSeo(
   const canonical = toAbsoluteUrl(origin, pagePath);
   const title = PAGE_TITLES[page];
 
+  const pageImages: Record<AppPage, { path: string; alt: string }> = {
+    home: { path: ASSETS.lipGlaze, alt: 'Cherry Lip & Cheek Glaze on travertine stone' },
+    products: { path: ASSETS.packagingDuo, alt: 'Cherry makeup, skincare, and fragrance collection' },
+    holiday: { path: ASSETS.packagingDuo, alt: 'Cherry Christmas Sale 25% off holiday gift sets' },
+    blog: { path: ASSETS.aboutCherriesFormulation, alt: 'Fresh Bing cherries beside Cherry serum droplets' },
+    about: { path: ASSETS.aboutAtelierHero, alt: 'Cherry Mumbai atelier table with cherries and serums' },
+    contact: { path: ASSETS.packagingDuo, alt: 'Cherry refillable beauty vessels at Mumbai atelier' },
+  };
+
   const descriptions: Record<AppPage, string> = {
-    home: 'Explore Cherry skincare-infused lip tints, cheek balms, vitamin C serums, refillable compacts, and black cherry Eau de Parfum.',
+    home: 'Shop Cherry skincare-infused lip tints, cheek balms, vitamin C serums, refillable compacts, and black cherry Eau de Parfum. Vegan and dermatologist-tested.',
     products:
-      'Shop all Cherry makeup, skincare serums, night cream, and Eau de Parfum—crafted with cold-pressed cherry seed oil and refillable vessels.',
+      'Browse Cherry makeup, hydrating skincare serums, ceramide night cream, and Eau de Parfum crafted with cold-pressed cherry seed oil and refillable vessels.',
     holiday:
-      'Save 25% on three curated Cherry Christmas Sale combos featuring refillable lip and cheek duos, glow serums, and black cherry fragrance.',
+      'Save 25% on three curated Cherry Christmas Sale combos: Lip & Cheek Duo, Glass-Skin Glow Trio, and Velvet Scent & Stain Edit in keepsake refillable sets.',
     blog:
-      'Read The Cherry Journal for guides on skincare routines, vitamin C, hyaluronic acid, makeup based on skin tone, brushes, perfume, and odour care.',
+      'Read The Cherry Journal for simple answers on skincare routines, vitamin C, hyaluronic acid, makeup based on skin tone, brushes, perfume, and odour care.',
     about:
-      'Learn how Cherry crafts cold-pressed botanical makeup and skincare in small batches across Mumbai and Seoul with refillable glass packaging.',
+      'Discover why Cherry blends cold-pressed cherry seed oil and plant squalane into refillable vegan makeup and skincare crafted across Mumbai and Seoul.',
     contact:
-      'Reach the Cherry Mumbai atelier for shade matching, refill pods, wholesale, or order inquiries at 14 Kala Ghoda Lane, Fort, Mumbai.',
+      'Contact Cherry Mumbai Atelier at 14 Kala Ghoda Lane, Fort for shade matching, refill pods, order support, and holiday gifting. Replies in one business day.',
   };
 
   const description = descriptions[page];
+  const ogImg = toAbsoluteUrl(origin, pageImages[page].path);
   document.title = title;
   upsertCanonical(canonical);
   upsertMeta('name', 'description', description);
   upsertMeta('property', 'og:title', title);
   upsertMeta('property', 'og:description', description);
   upsertMeta('property', 'og:url', canonical);
+  upsertMeta('property', 'og:image', ogImg);
+  upsertMeta('property', 'og:image:alt', pageImages[page].alt);
+  upsertMeta('property', 'og:locale', 'en_IN');
   upsertMeta('property', 'og:type', 'website');
   upsertMeta('name', 'twitter:title', title);
   upsertMeta('name', 'twitter:description', description);
+  upsertMeta('name', 'twitter:image', ogImg);
 
   if (page === 'home') {
     setJsonLd([
@@ -249,6 +295,7 @@ export function applyRouteSeo(
           item: buildProductSchema(origin, product),
         })),
       },
+      buildFaqSchema(HOME_FAQS),
     ]);
     return;
   }
@@ -350,6 +397,7 @@ export function applyRouteSeo(
         publisher: { '@id': `${origin}/#organization` },
         blogPost: BLOG_ARTICLES.map((article) => buildArticleSchema(origin, article)),
       },
+      buildFaqSchema(BLOG_FAQS),
       buildBreadcrumb(origin, [
         { name: 'Home', path: '/' },
         { name: 'Blog', path: '/blog' },
@@ -399,6 +447,7 @@ export function applyRouteSeo(
         addressCountry: 'IN',
       },
     },
+    buildFaqSchema(CONTACT_FAQS),
     buildBreadcrumb(origin, [
       { name: 'Home', path: '/' },
       { name: 'Contact Us', path: '/contact' },
